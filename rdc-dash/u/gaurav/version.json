@@ -1,13 +1,13 @@
 {
- "built": "30-Nov-2026 15:31",
+ "built": "30-Nov-2026 15:41",
  "iter": 200000,
  "label": "Gaurav Tiwari - Mumbai (MMR)",
  "files": {
   "monthly": {
    "title": "FY 2026-27 Monthly Dashboard",
-   "hash": "bff87eb99a94fa21",
-   "updated": "30-Nov-2026 15:31",
-   "size": 299904
+   "hash": "14b027de40a76110",
+   "updated": "30-Nov-2026 15:40",
+   "size": 299792
   },
   "truck": {
    "title": "Truck Material Monitor",
