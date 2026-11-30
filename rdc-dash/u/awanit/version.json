@@ -1,19 +1,19 @@
 {
- "built": "30-Nov-2026 14:24",
+ "built": "30-Nov-2026 14:49",
  "iter": 200000,
  "label": "Awanit Kumar - Gujarat",
  "files": {
   "monthly": {
    "title": "FY 2026-27 Monthly Dashboard",
-   "hash": "3f5d6601ec106a1f",
-   "updated": "23-Nov-2026 12:07",
-   "size": 69754
+   "hash": "851f5a10765110b9",
+   "updated": "30-Nov-2026 14:49",
+   "size": 70739
   },
   "truck": {
    "title": "Truck Material Monitor",
-   "hash": "0cc00e29813caefc",
-   "updated": "21-Nov-2026 12:44",
-   "size": 403041
+   "hash": "ecbff8732695e6e4",
+   "updated": "30-Nov-2026 14:47",
+   "size": 406881
   },
   "gm": {
    "title": "Truck Gross Margin",

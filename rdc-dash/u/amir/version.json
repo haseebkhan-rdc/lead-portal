@@ -1,24 +1,24 @@
 {
- "built": "30-Nov-2026 10:58",
+ "built": "30-Nov-2026 14:49",
  "iter": 200000,
  "label": "Amir Ansari - Gujarat",
  "files": {
   "monthly": {
    "title": "FY 2026-27 Monthly Dashboard",
-   "hash": "4aad19c7aac41884",
-   "updated": "23-Nov-2026 12:07",
-   "size": 66210
+   "hash": "b7b30b6e105b8d9d",
+   "updated": "30-Nov-2026 14:49",
+   "size": 66940
   },
   "truck": {
    "title": "Truck Material Monitor",
-   "hash": "6d02f038bf84de67",
-   "updated": "21-Nov-2026 12:44",
-   "size": 389340
+   "hash": "38e0cead19b82bf4",
+   "updated": "30-Nov-2026 14:47",
+   "size": 392051
   },
   "gm": {
    "title": "Truck Gross Margin",
    "hash": "bda39edd060418c5",
-   "updated": "30-Nov-2026 10:58",
+   "updated": "30-Nov-2026 14:23",
    "size": 47903
   }
  }

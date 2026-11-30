@@ -1,19 +1,19 @@
 {
- "built": "30-Nov-2026 14:23",
+ "built": "30-Nov-2026 14:49",
  "iter": 200000,
  "label": "All regions",
  "files": {
   "monthly": {
    "title": "FY 2026-27 Monthly Dashboard",
-   "hash": "172b54bd4ca3a658",
-   "updated": "23-Nov-2026 12:07",
-   "size": 593350
+   "hash": "0f0c974abb0f52b1",
+   "updated": "30-Nov-2026 14:49",
+   "size": 612650
   },
   "truck": {
    "title": "Truck Material Monitor",
-   "hash": "e0e766a40c040df2",
-   "updated": "21-Nov-2026 12:44",
-   "size": 6387685
+   "hash": "4f95f825b87329ee",
+   "updated": "30-Nov-2026 14:47",
+   "size": 6513539
   },
   "gm": {
    "title": "Truck Gross Margin",

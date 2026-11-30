@@ -1,24 +1,24 @@
 {
- "built": "30-Nov-2026 10:58",
+ "built": "30-Nov-2026 14:49",
  "iter": 200000,
  "label": "Ved Verma - Gujarat",
  "files": {
   "monthly": {
    "title": "FY 2026-27 Monthly Dashboard",
-   "hash": "5cd2cc43e14b2cf1",
-   "updated": "23-Nov-2026 12:07",
-   "size": 105250
+   "hash": "e2f852ca75edae5c",
+   "updated": "30-Nov-2026 14:49",
+   "size": 107094
   },
   "truck": {
    "title": "Truck Material Monitor",
-   "hash": "252c7c6087cdc522",
-   "updated": "21-Nov-2026 12:44",
-   "size": 1182276
+   "hash": "9859f1ca7b863e34",
+   "updated": "30-Nov-2026 14:47",
+   "size": 1212814
   },
   "gm": {
    "title": "Truck Gross Margin",
    "hash": "d6576491c0dfd31e",
-   "updated": "30-Nov-2026 10:58",
+   "updated": "30-Nov-2026 14:23",
    "size": 191511
   }
  }

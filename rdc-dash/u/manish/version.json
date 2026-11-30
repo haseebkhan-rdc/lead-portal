@@ -1,24 +1,24 @@
 {
- "built": "30-Nov-2026 10:58",
+ "built": "30-Nov-2026 14:49",
  "iter": 200000,
  "label": "Manish Polampalli - Nagpur",
  "files": {
   "monthly": {
    "title": "FY 2026-27 Monthly Dashboard",
-   "hash": "959242207a85722e",
-   "updated": "23-Nov-2026 12:07",
-   "size": 117090
+   "hash": "aa56089e4ce8c2f5",
+   "updated": "30-Nov-2026 14:49",
+   "size": 119043
   },
   "truck": {
    "title": "Truck Material Monitor",
-   "hash": "faf03eafac54670d",
-   "updated": "21-Nov-2026 12:44",
-   "size": 814971
+   "hash": "146eb4628c4a13f5",
+   "updated": "30-Nov-2026 14:47",
+   "size": 829335
   },
   "gm": {
    "title": "Truck Gross Margin",
    "hash": "87beab9726a46db1",
-   "updated": "30-Nov-2026 10:58",
+   "updated": "30-Nov-2026 14:23",
    "size": 183319
   }
  }

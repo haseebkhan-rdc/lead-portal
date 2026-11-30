@@ -1,19 +1,19 @@
 {
- "built": "30-Nov-2026 14:24",
+ "built": "30-Nov-2026 14:49",
  "iter": 200000,
  "label": "Gaurav Tiwari - Mumbai (MMR)",
  "files": {
   "monthly": {
    "title": "FY 2026-27 Monthly Dashboard",
-   "hash": "1ebc61bcd8bf3e51",
-   "updated": "23-Nov-2026 12:07",
-   "size": 282004
+   "hash": "309fc6c1120eb985",
+   "updated": "30-Nov-2026 14:49",
+   "size": 288792
   },
   "truck": {
    "title": "Truck Material Monitor",
-   "hash": "aac9b85d536a3bbf",
-   "updated": "21-Nov-2026 12:44",
-   "size": 2961490
+   "hash": "3a0f6d57b44fa483",
+   "updated": "30-Nov-2026 14:47",
+   "size": 2982188
   },
   "gm": {
    "title": "Truck Gross Margin",
