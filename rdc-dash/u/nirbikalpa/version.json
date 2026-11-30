@@ -1,13 +1,13 @@
 {
- "built": "30-Nov-2026 15:24",
+ "built": "30-Nov-2026 15:32",
  "iter": 200000,
  "label": "Nirbikalpa Sahoo - Chhattisgarh",
  "files": {
   "monthly": {
    "title": "FY 2026-27 Monthly Dashboard",
-   "hash": "aab3b0930c2036dd",
-   "updated": "30-Nov-2026 15:23",
-   "size": 87049
+   "hash": "edc35ab0c75be971",
+   "updated": "30-Nov-2026 15:31",
+   "size": 87331
   },
   "truck": {
    "title": "Truck Material Monitor",
