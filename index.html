@@ -150,6 +150,19 @@ footer{padding:16px 22px;text-align:center;font-size:10px;color:#546e7a;border-t
 .mo-btn.primary{background:linear-gradient(135deg,#00897b,#1565c0);color:#fff;border:none}
 .mo-btn.primary:hover{filter:brightness(1.1);color:#fff}
 @media (max-width:600px){.mo-grid{grid-template-columns:1fr}}
+
+/* Refresh + new-lead tracking */
+.upd-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.upd-btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+.upd-btn:hover{background:rgba(255,255,255,.2)}
+.upd-btn:disabled{opacity:.6;cursor:wait}
+.upd-info{font-size:11.5px;color:#b2dfdb}
+.upd-info b{color:#fff}
+.upd-new{display:inline-block;background:#f4b942;color:#1a1200;border-radius:999px;padding:2px 9px;font-weight:800;font-size:11px;cursor:pointer;border:none}
+.new-badge{background:rgba(244,185,66,.18);border:1px solid rgba(244,185,66,.5);color:#f4b942}
+tr.is-new{box-shadow:inset 3px 0 0 #f4b942}
+.upd-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0f2e2a;border:1px solid #26a69a;color:#e0f2f1;padding:10px 16px;border-radius:10px;font-size:13px;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.5);display:none;max-width:90vw;text-align:center}
+@media (max-width:760px){.upd-btn{padding:9px 14px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -158,6 +171,10 @@ footer{padding:16px 22px;text-align:center;font-size:10px;color:#546e7a;border-t
   <h1>Construction Lead Portal — Pan-India</h1>
   <div class="sub">Search by state, city, or company/project name to find ongoing construction projects for concrete-supply outreach.</div>
   <div class="note" id="topNote">Live hosted version — loads fast on mobile by fetching each state's data only when you pick it. Company-name search works instantly across all of India; project/address search needs a state selected first. Click a company name to open its official website, or search for it if not yet verified.</div>
+  <div class="upd-bar">
+    <button type="button" class="upd-btn" id="refreshBtn" title="Get the latest leads">&#128260; Refresh</button>
+    <span class="upd-info" id="updInfo">Checking for new leads&hellip;</span>
+  </div>
 </div>
 
 <div class="main">
@@ -195,6 +212,7 @@ footer{padding:16px 22px;text-align:center;font-size:10px;color:#546e7a;border-t
     <div class="fgroup">
       <label>&nbsp;</label>
       <label class="hideCustToggle"><input type="checkbox" id="hideCustomers"> Hide existing RDC customers</label>
+      <label class="hideCustToggle"><input type="checkbox" id="onlyNew"> &#127381; Only new leads</label>
     </div>
     <div class="rowcount">
       <span><b id="rowCount">0</b> of <b id="totalCount">0</b> companies shown</span>
@@ -207,6 +225,7 @@ footer{padding:16px 22px;text-align:center;font-size:10px;color:#546e7a;border-t
 
 </div>
 
+<div class="upd-toast" id="updToast"></div>
 <footer id="footerNote">Sources: state RERA registries, NHAI, Google Maps, and RDC's own customer records. Phone/Email are shown only where the source publishes them (most RERA project listings don't expose contact details publicly).</footer>
 
 <div class="mo-overlay" id="mailOverlay">
@@ -260,10 +279,28 @@ let COMPANY_INDEX = {};
 // Kicked off immediately (not inside init()) so it loads in parallel with
 // whatever the user does first; every place that reads COMPANY_INDEX awaits
 // this so a fast state pick can never race ahead and render blank contact info.
-const indexReadyPromise = fetch('data/companies_index.json')
-  .then(r => r.json())
-  .then(data => { COMPANY_INDEX = data; })
-  .catch(() => { COMPANY_INDEX = {}; });
+// data/meta.json says when the data last changed and which companies were
+// added when. It is always fetched fresh; the big data files are fetched with
+// that date as a version tag, so a new upload is picked up straight away.
+let META = { updated: '', added: {} };
+let DATA_V = '';
+async function loadMeta() {
+  try {
+    const r = await fetch('data/meta.json?t=' + Date.now(), { cache: 'no-store' });
+    if (r.ok) { META = await r.json(); META.added = META.added || {}; }
+  } catch (e) {}
+  DATA_V = META.updated || '';
+  return META;
+}
+let metaReadyPromise = loadMeta();
+function dataUrl(path) { return DATA_V ? `${path}?v=${encodeURIComponent(DATA_V)}` : path; }
+function loadIndex() {
+  return metaReadyPromise.then(() => fetch(dataUrl('data/companies_index.json')))
+    .then(r => r.json())
+    .then(data => { COMPANY_INDEX = data; })
+    .catch(() => { COMPANY_INDEX = {}; });
+}
+let indexReadyPromise = loadIndex();
 // state -> per-project row array, fetched lazily from data/states/<State>.json
 // only once that state is actually selected, and cached for the rest of the visit.
 const stateRowsCache = new Map();
@@ -278,6 +315,7 @@ const rowCountEl = document.getElementById('rowCount');
 const totalCountEl = document.getElementById('totalCount');
 const tableArea = document.getElementById('tableArea');
 const hideCustomersEl = document.getElementById('hideCustomers');
+const onlyNewEl = document.getElementById('onlyNew');
 
 function esc(s) {
   return (s || '').toString().replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -354,7 +392,9 @@ function renderMore() {
     const citiesText = (r.cities || []).join(', ') + (r.cities_more ? ` (+${r.cities_more} more)` : '');
     const badges = [
       sources.includes('RDC-Customer') ? '<span class="badge customer-badge" title="Already an RDC customer">✓ CUSTOMER</span>' : '',
+      isNew(r.company_key) ? `<span class="badge new-badge" title="Added ${esc(fmtDay(META.added[r.company_key]))}">🆕 NEW</span>` : '',
     ].join('');
+    if (isNew(r.company_key)) tr.classList.add('is-new');
     tr.innerHTML = `
       <td class="mono" data-label="State">${esc((r.states || []).join(', '))}</td>
       <td class="cell-company" data-label="Company">
@@ -380,7 +420,8 @@ function slug(state) {
 
 async function loadStateRows(state) {
   if (stateRowsCache.has(state)) return stateRowsCache.get(state);
-  const resp = await fetch(`data/states/${encodeURIComponent(slug(state))}.json`);
+  await metaReadyPromise;
+  const resp = await fetch(dataUrl(`data/states/${encodeURIComponent(slug(state))}.json`));
   const rows = await resp.json();
   stateRowsCache.set(state, rows);
   return rows;
@@ -408,7 +449,8 @@ async function groupAndFilter(state, city, area, q, hideCustomers) {
     });
     if (qLower) results = results.filter(r => r.company_name.toLowerCase().includes(qLower));
     if (hideCustomers) results = results.filter(r => !r.is_customer);
-    results.sort((a, b) => (b.is_major - a.is_major) || (b.project_count - a.project_count) || a.company_name.localeCompare(b.company_name));
+    if (onlyNewEl.checked) results = results.filter(r => isNew(r.company_key));
+    results.sort((a, b) => (isNew(b.company_key) - isNew(a.company_key)) || (b.is_major - a.is_major) || (b.project_count - a.project_count) || a.company_name.localeCompare(b.company_name));
     return { results, total: results.length };
   }
 
@@ -451,8 +493,9 @@ async function groupAndFilter(state, city, area, q, hideCustomers) {
       sources: sourcesArr.slice(0, 5),
     });
   }
-  const finalResults = hideCustomers ? results.filter(r => !r.is_customer) : results;
-  finalResults.sort((a, b) => (b.is_major - a.is_major) || (b.project_count - a.project_count) || a.company_name.localeCompare(b.company_name));
+  let finalResults = hideCustomers ? results.filter(r => !r.is_customer) : results;
+  if (onlyNewEl.checked) finalResults = finalResults.filter(r => isNew(r.company_key));
+  finalResults.sort((a, b) => (isNew(b.company_key) - isNew(a.company_key)) || (b.is_major - a.is_major) || (b.project_count - a.project_count) || a.company_name.localeCompare(b.company_name));
   return { results: finalResults, total: finalResults.length };
 }
 
@@ -567,6 +610,7 @@ selCity.addEventListener('change', () => {
 });
 selArea.addEventListener('change', fetchResults);
 hideCustomersEl.addEventListener('change', fetchResults);
+onlyNewEl.addEventListener('change', fetchResults);
 
 function contactScore(r) {
   return (r.phone ? 1 : 0) + (r.email ? 1 : 0) + (r.company_website ? 1 : 0);
@@ -1046,8 +1090,68 @@ searchInput.addEventListener('input', () => {
   searchTimer = setTimeout(fetchResults, 300);
 });
 
+/* ---- Refresh & new leads ----
+   "New" = added in the last 14 days, or since this browser's previous visit
+   if that was longer ago. */
+const NEW_DAYS = 14;
+let SINCE = '';
+function fmtDay(d) { if (!d) return ''; const x = new Date(d.length <= 10 ? d + 'T00:00:00' : d); return isNaN(x) ? d : x.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); }
+function isNew(ck) { const d = META.added && META.added[ck]; return !!(d && SINCE && d >= SINCE); }
+function computeSince() {
+  const cut = new Date(Date.now() - NEW_DAYS * 864e5).toISOString().slice(0, 10);
+  let prev = '';
+  try { prev = localStorage.getItem('lp_last_visit') || ''; } catch (e) {}
+  SINCE = prev && prev < cut ? prev : cut;
+  return prev;
+}
+function newSince(day) { return Object.values(META.added || {}).filter(d => d > day).length; }
+function renderUpdInfo(extra) {
+  const el = document.getElementById('updInfo');
+  if (!META.updated) { el.innerHTML = 'Could not check for updates — tap Refresh to try again.'; return; }
+  const n = Object.keys(META.added || {}).filter(isNew).length;
+  el.innerHTML = `Data updated: <b>${esc(fmtDay(META.updated))}</b>` +
+    (n ? ` &middot; <button type="button" class="upd-new" id="showNew">🆕 ${n} new lead${n > 1 ? 's' : ''}</button>` : ' &middot; no new leads in the last 2 weeks') +
+    (extra ? ` &middot; ${extra}` : '');
+  const b = document.getElementById('showNew');
+  if (b) b.onclick = () => { onlyNewEl.checked = true; fetchResults(); };
+}
+function updToast(msg) {
+  const t = document.getElementById('updToast');
+  t.textContent = msg; t.style.display = 'block';
+  clearTimeout(updToast.t); updToast.t = setTimeout(() => { t.style.display = 'none'; }, 4000);
+}
+async function refreshData() {
+  const btn = document.getElementById('refreshBtn');
+  btn.disabled = true; btn.textContent = '⏳ Checking…';
+  const before = META.updated;
+  metaReadyPromise = loadMeta();
+  await metaReadyPromise;
+  if (META.updated && META.updated !== before) {
+    stateRowsCache.clear();
+    indexReadyPromise = loadIndex();
+    await indexReadyPromise;
+    const st = selState.value;
+    if (st) { const c = selCity.value; await populateCityDropdown(st); if (c) selCity.value = c; }
+    await fetchResults();
+    const n = before ? newSince(before.slice(0, 10)) : 0;
+    updToast(n ? `${n} new lead${n > 1 ? 's' : ''} added — look for 🆕 NEW` : 'Leads updated to the latest list');
+  } else {
+    updToast(META.updated ? `You already have the latest leads (${fmtDay(META.updated)})` : 'No connection — try again when online');
+  }
+  renderUpdInfo();
+  btn.disabled = false; btn.innerHTML = '&#128260; Refresh';
+}
+document.getElementById('refreshBtn').addEventListener('click', refreshData);
+
 (async function init() {
   populateStateDropdown();
+  metaReadyPromise.then(() => {
+    const prev = computeSince();
+    const n = prev ? newSince(prev) : 0;
+    renderUpdInfo(n ? `${n} since your last visit` : '');
+    try { localStorage.setItem('lp_last_visit', new Date().toISOString().slice(0, 10)); } catch (e) {}
+    if (Object.keys(META.added || {}).some(isNew)) fetchResults();
+  });
   fetchResults();
 })();
 </script>
