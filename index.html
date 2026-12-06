@@ -163,6 +163,32 @@ footer{padding:16px 22px;text-align:center;font-size:10px;color:#546e7a;border-t
 tr.is-new{box-shadow:inset 3px 0 0 #f4b942}
 .upd-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0f2e2a;border:1px solid #26a69a;color:#e0f2f1;padding:10px 16px;border-radius:10px;font-size:13px;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.5);display:none;max-width:90vw;text-align:center}
 @media (max-width:760px){.upd-btn{padding:9px 14px;font-size:14px}}
+
+/* Projects list + Google Maps */
+.proj-btn{background:#12302c;border:1px solid #26a69a;color:#b2dfdb;border-radius:7px;padding:4px 9px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.proj-btn:hover{background:#174039}
+.proj-btn.open{background:#26a69a;color:#06201c}
+tr.proj-row>td{background:#0d1a1f;padding:0!important;border-top:none}
+.proj-list{padding:8px 12px 12px;text-align:left}
+.proj-head{font-size:11px;color:#9aa4b2;margin:2px 0 6px}
+.proj-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #1f2d3a}
+.proj-item:first-of-type{border-top:none}
+.proj-info{flex:1;min-width:0}
+.proj-name{font-weight:700;color:#e8eef5;font-size:13px}
+.proj-loc{font-size:11.5px;color:#9aa4b2;white-space:normal;line-height:1.4}
+.proj-acts{display:flex;gap:6px;flex-shrink:0}
+.map-btn{display:inline-flex;align-items:center;gap:4px;text-decoration:none;background:#1a2b45;border:1px solid #33507a;color:#cfe3ff;border-radius:7px;padding:6px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.map-btn.dir{background:#13355c;border-color:#2f6fb5;color:#fff}
+.map-btn:hover{filter:brightness(1.2)}
+.proj-note{font-size:11px;color:#7d8896;margin-top:6px}
+@media (max-width:760px){
+  tr.proj-row{display:block}
+  tr.proj-row>td{display:block;width:100%}
+  tr.proj-row>td::before{display:none!important;content:none!important}
+  .proj-item{flex-wrap:wrap}
+  .proj-acts{width:100%}
+  .map-btn{flex:1;justify-content:center;padding:9px}
+}
 </style>
 </head>
 <body>
@@ -401,7 +427,7 @@ function renderMore() {
         <span class="company-cell-name" title="${esc(r.company_name)}">${companyLink(r)}</span>
         ${badges ? `<div class="badge-row">${badges}</div>` : ''}
       </td>
-      <td class="mono" data-label="Projects">${r.project_count}</td>
+      <td class="mono" data-label="Projects"><button type="button" class="proj-btn" data-ck="${esc(r.company_key)}" title="Show projects with Google Maps location">📍 ${r.project_count} ▾</button></td>
       <td class="mono" data-label="Phone">${r.phone ? esc(r.phone) + phoneActions(r.phone) : '<span class="no-contact">not published</span>'}${r.contact_from_enrichment ? '<span class="badge enrich-badge" title="From company website, not the source registry">WEB</span>' : ''}</td>
       <td class="mono" data-label="Email">${r.email ? esc(r.email) + `<button type="button" class="mail-btn" data-ri="${MAIL_ROWS.push(r) - 1}" title="Send RDC introduction email">&#9993;</button>` : '<span class="no-contact">not published</span>'}</td>
       <td data-label="Cities"><span class="cell-truncate" title="${esc(citiesText)}">${esc(citiesText)}</span></td>
@@ -879,17 +905,20 @@ document.getElementById('exportBtn').addEventListener('click', async () => {
       { header: 'Address', key: 'address', width: 42 },
       { header: 'Source', key: 'source', width: 14 },
       { header: 'Existing RDC Customer', key: 'is_customer', width: 14 },
+      { header: 'Google Maps', key: 'map', width: 16 },
     ];
-    styleHeaderRow(ws2.getRow(1), 12);
-    ws2.autoFilter = { from: 'A1', to: 'L1' };
+    styleHeaderRow(ws2.getRow(1), 13);
+    ws2.autoFilter = { from: 'A1', to: 'M1' };
     detailRows.forEach((d, i) => {
       const row = ws2.addRow({
         state: d.state, city: d.city, locality: d.locality, project_name: d.project_name, company_name: d.company_name,
         phone: d.phone, email: d.email, company_website: d.company_website, address: d.address,
         source: d.source, is_customer: d.is_customer,
+        map: { text: 'Open map', hyperlink: mapUrl(d) },
       });
+      row.getCell('map').font = { color: { argb: ACCENT }, underline: true };
       tierCell(row.getCell('tier'), d.tier);
-      if (i % 2 === 1) stripeRow(row, 12);
+      if (i % 2 === 1) stripeRow(row, 13);
       row.getCell('phone').font = d.phone ? { color: { argb: ACCENT }, bold: true } : { italic: true, color: { argb: MUTED } };
       row.getCell('email').font = d.email ? { color: { argb: ACCENT } } : { italic: true, color: { argb: MUTED } };
       if (d.is_customer === 'Yes') row.getCell('company_name').font = { italic: true, color: { argb: 'FF388E3C' } };
@@ -1048,7 +1077,67 @@ function mailRequireTo() {
   return to;
 }
 
+/* ---- Projects of a company, each with Google Maps location & directions ----
+   No coordinates are stored, so the map opens a Google Maps search for the
+   project name + address/locality + city + state (works in the Maps app on
+   phones; no API key needed). */
+function mapQuery(p) {
+  // drop registration numbers like "(P51700000258)" — Maps can't use them
+  const name = String(p.project_name || '').replace(/\([^)]*\d{5,}[^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+  const parts = [name];
+  const addr = p.address && p.address.length > 6 ? p.address : (p.locality || '');
+  if (addr) parts.push(addr);
+  const low = addr.toLowerCase();
+  if (p.city && !low.includes(p.city.toLowerCase())) parts.push(p.city);
+  if (p.state && !low.includes(p.state.toLowerCase())) parts.push(p.state);
+  return parts.filter(Boolean).join(', ');
+}
+function mapUrl(p) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQuery(p)); }
+function dirUrl(p) { return 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + encodeURIComponent(mapQuery(p)); }
+async function companyProjects(ck, states) {
+  const st = selState.value;
+  const city = selCity.value, area = selArea ? selArea.value : '';
+  const list = [];
+  for (const state of (st ? [st] : states)) {
+    if (!state) continue;
+    let rows;
+    try { rows = await loadStateRows(state); } catch (e) { continue; }
+    for (const r of rows) {
+      if (r[SIDX.company_key] !== ck) continue;
+      if (st && city && r[SIDX.city] !== city) continue;
+      if (st && area && r[SIDX.locality] !== area) continue;
+      list.push({ state, city: r[SIDX.city] || '', locality: r[SIDX.locality] || '', project_name: r[SIDX.project_name] || '', address: r[SIDX.address] || '', source: r[SIDX.source] || '' });
+    }
+  }
+  return list;
+}
+async function toggleProjects(btn) {
+  const tr = btn.closest('tr');
+  const next = tr.nextElementSibling;
+  if (next && next.classList.contains('proj-row')) { next.remove(); btn.classList.remove('open'); return; }
+  const ck = btn.dataset.ck;
+  const info = COMPANY_INDEX[ck];
+  const states = (info && info[CIDX.states]) || [];
+  const row = document.createElement('tr');
+  row.className = 'proj-row';
+  row.innerHTML = `<td colspan="7"><div class="proj-list"><div class="proj-head">Loading projects…</div></div></td>`;
+  tr.after(row); btn.classList.add('open');
+  const list = await companyProjects(ck, states);
+  const MAX = 60;
+  const box = row.querySelector('.proj-list');
+  if (!list.length) { box.innerHTML = '<div class="proj-head">No project details found for the current filter.</div>'; return; }
+  box.innerHTML = `<div class="proj-head">${list.length} project${list.length > 1 ? 's' : ''}${list.length > MAX ? ` — showing first ${MAX}; narrow by city to see others` : ''}</div>` +
+    list.slice(0, MAX).map(p => {
+      const loc = mapQuery(Object.assign({}, p, { project_name: '' })).replace(/^,\s*/, '');
+      return `<div class="proj-item"><div class="proj-info"><div class="proj-name">${esc(p.project_name || '(project name not given)')}</div><div class="proj-loc">${esc(loc)}${p.source ? ' · ' + esc(p.source) : ''}</div></div>
+        <div class="proj-acts"><a class="map-btn" href="${mapUrl(p)}" target="_blank" rel="noopener">📍 Map</a><a class="map-btn dir" href="${dirUrl(p)}" target="_blank" rel="noopener">🧭 Directions</a></div></div>`;
+    }).join('') +
+    '<div class="proj-note">Location is found by Google Maps from the project name and address — if the exact site isn\'t on Maps, it opens the nearest match (locality). Check before driving.</div>';
+}
+
 document.addEventListener('click', e => {
+  const pb = e.target.closest('.proj-btn');
+  if (pb) { toggleProjects(pb); return; }
   const mb = e.target.closest('.mail-btn');
   if (mb) { openIntroMail(MAIL_ROWS[+mb.dataset.ri]); return; }
   if (e.target.id === 'mailClose' || e.target.id === 'mailOverlay') { closeIntroMail(); return; }
