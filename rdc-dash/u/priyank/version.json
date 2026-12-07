@@ -1,13 +1,13 @@
 {
- "built": "07-Dec-2026 11:14",
+ "built": "07-Dec-2026 11:16",
  "iter": 200000,
  "label": "Priyank Shukla - Uttar Pradesh",
  "files": {
   "monthly": {
    "title": "FY 2026-27 Monthly Dashboard",
-   "hash": "fe2ad84083ed3e0b",
-   "updated": "30-Nov-2026 15:40",
-   "size": 95361
+   "hash": "35c34b403d9d95b2",
+   "updated": "07-Dec-2026 11:14",
+   "size": 95300
   },
   "truck": {
    "title": "Truck Material Monitor",

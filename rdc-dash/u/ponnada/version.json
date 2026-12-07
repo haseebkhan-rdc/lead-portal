@@ -1,13 +1,13 @@
 {
- "built": "07-Dec-2026 11:13",
+ "built": "07-Dec-2026 11:15",
  "iter": 200000,
  "label": "Ponnada Sri Hari Krishna - Goa",
  "files": {
   "monthly": {
    "title": "FY 2026-27 Monthly Dashboard",
-   "hash": "b63ed144e3705b36",
-   "updated": "30-Nov-2026 15:40",
-   "size": 103388
+   "hash": "baf9876657ed17a0",
+   "updated": "07-Dec-2026 11:14",
+   "size": 103246
   },
   "truck": {
    "title": "Truck Material Monitor",
