@@ -1,13 +1,13 @@
 {
- "built": "07-Dec-2026 12:29",
+ "built": "07-Dec-2026 12:35",
  "iter": 200000,
  "label": "Shyamanand Ghosh - Chhattisgarh",
  "files": {
   "monthly": {
    "title": "FY 2026-27 Monthly Dashboard",
-   "hash": "d6193ad8027341b2",
-   "updated": "07-Dec-2026 12:27",
-   "size": 77273
+   "hash": "981e6ca3be549113",
+   "updated": "07-Dec-2026 12:34",
+   "size": 77543
   },
   "truck": {
    "title": "Truck Material Monitor",
