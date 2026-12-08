@@ -1,13 +1,13 @@
 {
- "built": "08-Dec-2026 16:44",
+ "built": "08-Dec-2026 16:46",
  "iter": 200000,
  "label": "Manish Polampalli - Nagpur",
  "files": {
   "monthly": {
    "title": "FY 2026-27 Monthly Dashboard",
-   "hash": "6e540ffb6c42d565",
-   "updated": "08-Dec-2026 16:43",
-   "size": 130256
+   "hash": "df2035ac60d4d9f0",
+   "updated": "08-Dec-2026 16:45",
+   "size": 130310
   },
   "truck": {
    "title": "Truck Material Monitor",
