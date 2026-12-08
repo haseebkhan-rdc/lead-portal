@@ -1,5 +1,5 @@
 {
- "built": "07-Dec-2026 13:23",
+ "built": "08-Dec-2026 14:57",
  "iter": 200000,
  "label": "Ved Verma - Gujarat",
  "files": {
@@ -17,9 +17,9 @@
   },
   "gm": {
    "title": "Truck Gross Margin",
-   "hash": "b4dd4de5b0239f95",
-   "updated": "07-Dec-2026 11:17",
-   "size": 195837
+   "hash": "5880ed49c82765ae",
+   "updated": "08-Dec-2026 14:57",
+   "size": 195981
   }
  }
 }
