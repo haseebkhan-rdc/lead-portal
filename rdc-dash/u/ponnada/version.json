@@ -1,5 +1,5 @@
 {
- "built": "08-Dec-2026 15:03",
+ "built": "08-Dec-2026 15:05",
  "iter": 200000,
  "label": "Ponnada Sri Hari Krishna - Goa",
  "files": {
@@ -11,9 +11,9 @@
   },
   "truck": {
    "title": "Truck Material Monitor",
-   "hash": "6bcdec9420620570",
-   "updated": "07-Dec-2026 11:12",
-   "size": 556394
+   "hash": "a32f17cf277a4339",
+   "updated": "08-Dec-2026 15:04",
+   "size": 556597
   },
   "gm": {
    "title": "Truck Gross Margin",
