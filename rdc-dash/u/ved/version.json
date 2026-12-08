@@ -1,13 +1,13 @@
 {
- "built": "08-Dec-2026 14:57",
+ "built": "08-Dec-2026 15:03",
  "iter": 200000,
  "label": "Ved Verma - Gujarat",
  "files": {
   "monthly": {
    "title": "FY 2026-27 Monthly Dashboard",
-   "hash": "2a014722d907781d",
-   "updated": "07-Dec-2026 13:22",
-   "size": 120388
+   "hash": "f23c01a6cf561592",
+   "updated": "08-Dec-2026 15:02",
+   "size": 115474
   },
   "truck": {
    "title": "Truck Material Monitor",

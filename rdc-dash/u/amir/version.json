@@ -1,13 +1,13 @@
 {
- "built": "08-Dec-2026 14:57",
+ "built": "08-Dec-2026 15:03",
  "iter": 200000,
  "label": "Amir Ansari - Gujarat",
  "files": {
   "monthly": {
    "title": "FY 2026-27 Monthly Dashboard",
-   "hash": "e5089b5d5b471db1",
-   "updated": "07-Dec-2026 13:22",
-   "size": 81267
+   "hash": "31720cc5ccc05ef1",
+   "updated": "08-Dec-2026 15:02",
+   "size": 79898
   },
   "truck": {
    "title": "Truck Material Monitor",

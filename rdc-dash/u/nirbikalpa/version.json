@@ -1,13 +1,13 @@
 {
- "built": "07-Dec-2026 13:23",
+ "built": "08-Dec-2026 15:03",
  "iter": 200000,
  "label": "Nirbikalpa Sahoo - Chhattisgarh",
  "files": {
   "monthly": {
    "title": "FY 2026-27 Monthly Dashboard",
-   "hash": "3e374cf26b90a8b3",
-   "updated": "07-Dec-2026 13:22",
-   "size": 88005
+   "hash": "22576cafc2a225be",
+   "updated": "08-Dec-2026 15:02",
+   "size": 86369
   },
   "truck": {
    "title": "Truck Material Monitor",
@@ -18,7 +18,7 @@
   "gm": {
    "title": "Truck Gross Margin",
    "hash": "4b80497df4516047",
-   "updated": "07-Dec-2026 11:17",
+   "updated": "08-Dec-2026 14:57",
    "size": 65507
   }
  }
