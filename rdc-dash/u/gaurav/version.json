@@ -1,5 +1,5 @@
 {
- "built": "09-Dec-2026 14:00",
+ "built": "09-Dec-2026 14:02",
  "iter": 200000,
  "label": "Gaurav Tiwari - Mumbai (MMR)",
  "files": {
@@ -11,9 +11,9 @@
   },
   "truck": {
    "title": "Truck Material Monitor",
-   "hash": "3d427fddc65d0650",
+   "hash": "717b4d68e13250ee",
    "updated": "09-Dec-2026 14:00",
-   "size": 3310950
+   "size": 3311027
   },
   "gm": {
    "title": "Truck Gross Margin",
