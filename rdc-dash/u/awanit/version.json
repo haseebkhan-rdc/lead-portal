@@ -1,5 +1,5 @@
 {
- "built": "09-Dec-2026 10:50",
+ "built": "09-Dec-2026 12:27",
  "iter": 200000,
  "label": "Awanit Kumar - Gujarat",
  "files": {
@@ -11,9 +11,9 @@
   },
   "truck": {
    "title": "Truck Material Monitor",
-   "hash": "060f5110ad305f87",
-   "updated": "09-Dec-2026 10:49",
-   "size": 411574
+   "hash": "fc7672b94daa5463",
+   "updated": "09-Dec-2026 12:26",
+   "size": 412085
   },
   "gm": {
    "title": "Truck Gross Margin",
