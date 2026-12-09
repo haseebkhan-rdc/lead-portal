@@ -1,5 +1,5 @@
 {
- "built": "09-Dec-2026 12:46",
+ "built": "09-Dec-2026 14:01",
  "iter": 200000,
  "label": "Ved Verma - Gujarat",
  "files": {
@@ -11,9 +11,9 @@
   },
   "truck": {
    "title": "Truck Material Monitor",
-   "hash": "b471cfc805af4556",
-   "updated": "09-Dec-2026 12:46",
-   "size": 1238382
+   "hash": "f40dfd5182e44901",
+   "updated": "09-Dec-2026 14:00",
+   "size": 1238383
   },
   "gm": {
    "title": "Truck Gross Margin",
