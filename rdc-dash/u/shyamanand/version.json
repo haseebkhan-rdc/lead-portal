@@ -1,5 +1,5 @@
 {
- "built": "09-Dec-2026 12:29",
+ "built": "09-Dec-2026 12:47",
  "iter": 200000,
  "label": "Shyamanand Ghosh - Chhattisgarh",
  "files": {
@@ -11,8 +11,8 @@
   },
   "truck": {
    "title": "Truck Material Monitor",
-   "hash": "c2ea7e512b2c09bb",
-   "updated": "09-Dec-2026 12:27",
+   "hash": "e353f2cac72b64e7",
+   "updated": "09-Dec-2026 12:46",
    "size": 361021
   },
   "gm": {

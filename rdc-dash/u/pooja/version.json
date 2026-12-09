@@ -1,5 +1,5 @@
 {
- "built": "09-Dec-2026 12:29",
+ "built": "09-Dec-2026 12:46",
  "iter": 200000,
  "label": "Pooja Das - Maharashtra (Rest)",
  "files": {
@@ -11,9 +11,9 @@
   },
   "truck": {
    "title": "Truck Material Monitor",
-   "hash": "7d4cdfe42c4c1089",
-   "updated": "09-Dec-2026 12:27",
-   "size": 390979
+   "hash": "979b37d44d9fed5a",
+   "updated": "09-Dec-2026 12:46",
+   "size": 390976
   },
   "gm": {
    "title": "Truck Gross Margin",

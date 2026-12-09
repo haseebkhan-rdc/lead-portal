@@ -1,5 +1,5 @@
 {
- "built": "09-Dec-2026 12:29",
+ "built": "09-Dec-2026 12:46",
  "iter": 200000,
  "label": "Amir Ansari - Gujarat",
  "files": {
@@ -11,9 +11,9 @@
   },
   "truck": {
    "title": "Truck Material Monitor",
-   "hash": "6242b1b4ace26f5b",
-   "updated": "09-Dec-2026 12:27",
-   "size": 396239
+   "hash": "a4f356e09ea98024",
+   "updated": "09-Dec-2026 12:46",
+   "size": 396242
   },
   "gm": {
    "title": "Truck Gross Margin",
