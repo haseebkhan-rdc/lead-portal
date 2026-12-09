@@ -1,5 +1,5 @@
 {
- "built": "09-Dec-2026 10:47",
+ "built": "09-Dec-2026 10:50",
  "iter": 200000,
  "label": "Manish Polampalli - Nagpur",
  "files": {
@@ -11,15 +11,15 @@
   },
   "truck": {
    "title": "Truck Material Monitor",
-   "hash": "9ccb90afe6a1fa16",
-   "updated": "08-Dec-2026 15:04",
-   "size": 846306
+   "hash": "537977f7c780e7f8",
+   "updated": "09-Dec-2026 10:49",
+   "size": 849783
   },
   "gm": {
    "title": "Truck Gross Margin",
-   "hash": "b613ae51e2607db8",
-   "updated": "08-Dec-2026 16:54",
-   "size": 191152
+   "hash": "2e03adca76fd0ed6",
+   "updated": "09-Dec-2026 10:49",
+   "size": 191488
   }
  }
 }
