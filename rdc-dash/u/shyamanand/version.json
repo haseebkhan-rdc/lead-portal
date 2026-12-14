@@ -1,13 +1,13 @@
 {
- "built": "14-Dec-2026 16:29",
+ "built": "14-Dec-2026 16:30",
  "iter": 200000,
  "label": "Shyamanand Ghosh - Chhattisgarh",
  "files": {
   "monthly": {
    "title": "FY 2026-27 Monthly Dashboard",
-   "hash": "e37e3d7e1a4ed4c5",
-   "updated": "09-Dec-2026 10:46",
-   "size": 77957
+   "hash": "1c16af13e2229b86",
+   "updated": "14-Dec-2026 16:27",
+   "size": 78138
   },
   "truck": {
    "title": "Truck Material Monitor",
@@ -18,7 +18,7 @@
   "gm": {
    "title": "Truck Gross Margin",
    "hash": "e65766db86196f1c",
-   "updated": "09-Dec-2026 16:07",
+   "updated": "14-Dec-2026 16:28",
    "size": 36751
   }
  }
