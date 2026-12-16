@@ -1,19 +1,19 @@
 {
- "built": "14-Dec-2026 16:30",
+ "built": "16-Dec-2026 12:45",
  "iter": 200000,
  "label": "Priyank Shukla - Uttar Pradesh",
  "files": {
   "monthly": {
    "title": "FY 2026-27 Monthly Dashboard",
-   "hash": "49a0645141d9c53b",
-   "updated": "14-Dec-2026 16:27",
-   "size": 94941
+   "hash": "3e684b1fe94d9776",
+   "updated": "16-Dec-2026 12:40",
+   "size": 95032
   },
   "truck": {
    "title": "Truck Material Monitor",
-   "hash": "e59c27c0457aea18",
-   "updated": "14-Dec-2026 16:26",
-   "size": 517275
+   "hash": "e58c9d7dfb0af1f9",
+   "updated": "16-Dec-2026 12:42",
+   "size": 519784
   },
   "gm": {
    "title": "Truck Gross Margin",

@@ -1,19 +1,19 @@
 {
- "built": "14-Dec-2026 16:30",
+ "built": "16-Dec-2026 12:45",
  "iter": 200000,
  "label": "Ponnada Sri Hari Krishna - Goa",
  "files": {
   "monthly": {
    "title": "FY 2026-27 Monthly Dashboard",
-   "hash": "a2b077d744ba2ddd",
-   "updated": "14-Dec-2026 16:27",
-   "size": 102280
+   "hash": "de50a1b4d8f527b8",
+   "updated": "16-Dec-2026 12:40",
+   "size": 102575
   },
   "truck": {
    "title": "Truck Material Monitor",
-   "hash": "7ae60793ed70b3b8",
-   "updated": "14-Dec-2026 16:26",
-   "size": 563128
+   "hash": "4e8f702a848ef382",
+   "updated": "16-Dec-2026 12:42",
+   "size": 565620
   },
   "gm": {
    "title": "Truck Gross Margin",
