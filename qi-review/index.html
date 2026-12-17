@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QI review</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#10223a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="QI Review">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eaf3fb);--mut:light-dark(#52637a,#a3b5c9);--line:light-dark(#d5dfe9,#2a3d55);--soft:light-dark(#eef6fc,#14263b);--sky:#4fb3e8;--ok:light-dark(#12773f,#5fd491);--no:light-dark(#b3261e,#ff9a91);--nob:light-dark(#fde6e3,#48201d);--wt:light-dark(#9a4a00,#ffb571);--wtb:light-dark(#ffecd9,#452a10)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}[hidden]{display:none!important}
+.in{max-width:760px;margin:0 auto}
+header{background:#10223a;color:#fff;padding:16px 16px 0}
+.top{display:flex;align-items:center;gap:8px;min-height:44px}h1{font-size:28px;flex:1}
+.top button,.day button{min-height:44px;border:0;border-radius:8px;background:#ffffff1f;color:#fff;font-weight:600;padding:0 14px}
+.top #ins{background:#ff7a1a;color:#10223a}
+.day{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;margin:12px 0 6px}.day button{padding:0;font-size:22px}
+.day input{height:44px;border:0;border-radius:8px;background:#fff;color:#10223a;color-scheme:light;padding:0 10px;font-weight:600;font-size:16px;width:100%}
+#st{font-size:14px;color:#c9d9e8;margin:0 0 10px;min-height:20px}#st.bad{color:#ffb571}
+nav{display:flex;gap:4px}nav button{flex:1;min-height:48px;border:0;border-radius:10px 10px 0 0;background:#ffffff1f;color:#fff;font-weight:600;padding:6px 4px;line-height:1.2}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding:16px 16px 60px}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 16px;padding-bottom:14px}
+.sum b{display:block;font:600 26px/1.1 Outfit,sans-serif;font-variant-numeric:tabular-nums}.sum span{font-size:14px;color:var(--mut)}.sum i{font:500 15px Inter;color:var(--mut)}
+@media(max-width:520px){.sum{grid-template-columns:repeat(2,1fr)}}
+.fil{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.fil button,.fil select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;font-weight:600;font-size:15px}
+.fil select{flex:1 1 140px}.fil [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font-size:20px;margin:22px 0 6px}
+details{border-top:1px solid var(--line)}details[open]{background:var(--soft);margin:0 -16px;padding:0 16px}
+summary{list-style:none;cursor:pointer;padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:2px 12px;min-height:56px}summary::-webkit-details-marker{display:none}
+summary b{font-weight:600;font-size:17px}summary .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}summary small,.mut{color:var(--mut);font-size:14px}summary .v+small+small{text-align:right}
+.fl{grid-column:1/-1;font-size:14px;font-weight:600;color:var(--wt);overflow-wrap:anywhere}.fl.r{color:var(--no)}
+.bd{padding:0 0 16px}.bd h3{font-size:15px;margin:12px 0 2px}
+.o{padding:8px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:0 12px;font-size:15px;overflow-wrap:anywhere}.o .v{font-weight:600;text-align:right;white-space:nowrap}.o p{margin:0;grid-column:1/-1;font-size:14px;color:var(--mut)}
+.ok{color:var(--ok)}.no{color:var(--no)}.wt{color:var(--wt)}
+.nr{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}.nr li{padding:10px 0;border-bottom:1px solid var(--line)}.nr b{font-size:14px;color:var(--mut);display:block;font-weight:600}.nr span{color:var(--no);font-weight:500}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;width:100%}
+th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:13px;color:var(--mut);font-weight:600;white-space:normal;vertical-align:bottom;min-width:60px}th:first-child,td:first-child{text-align:left;position:sticky;left:0;padding-left:0;background:var(--bg);font-weight:600;min-width:104px;white-space:normal}
+tr.tot td{border-bottom:2px solid var(--ink);font-weight:700}
+.msg{padding:28px 0;max-width:34em}
+</style></head><body>
+<header><div class="in"><div class="top"><h1>QI review</h1><button id="ins" hidden>Install app</button><button id="ref">Refresh</button></div>
+<div class="day"><button id="bk" aria-label="Previous day">‹</button><input type="date" id="d" aria-label="Date"><button id="fw" aria-label="Next day">›</button></div>
+<p id="st" role="status"></p>
+<nav role="tablist"><button role="tab" data-t="p"></button><button role="tab" data-t="o"></button><button role="tab" data-t="m"></button></nav></div></header>
+<main class="in" id="main"></main>
+<script>
+const $=i=>document.getElementById(i),KEY='rdc-qi-review-v1',LIM=.003;
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}S.days=S.days||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){S.days={};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}}};
+const m=location.hash.match(/^#v=([\w-]{20,})\.(\w{20,})$/);if(m){if(!S.id||S.id!==m[1]||S.k!==m[2])S={id:m[1],k:m[2],days:{}};save()}
+const F=(o,z)=>new Intl.DateTimeFormat('en-GB',{timeZone:z||'UTC',...o}),IST='Asia/Kolkata';
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:IST}).format(new Date()),D=s=>new Date(s+'T00:00:00Z'),add=(s,n)=>new Date(+D(s)+n*864e5).toISOString().slice(0,10);
+const dm=s=>F({day:'numeric',month:'short'}).format(D(s)),tm=x=>F({hour:'numeric',minute:'2-digit',hour12:true},IST).format(x),dtm=x=>F({day:'numeric',month:'short'},IST).format(x)+', '+tm(x);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),n=v=>+v||0,q=v=>n(v).toLocaleString('en-IN',{maximumFractionDigits:1}),pc=(a,b,d=0)=>b?(a/b*100).toFixed(d)+'%':'–';
+const C='date,plant,name,pr,rev,or,sites,plan,act,rq,ro,mx,mxa,dn,al,bm,be,help,note,open'.split(','),SC='date,plant,cust,loc,grade,vol,mix,cube,ft,act,rej,rt,cast,why,inp,mode'.split(','),AC='date,plant,sec,lab,p,pn,o,on'.split(',');
+const ob=(c,r)=>Object.fromEntries(c.map((k,i)=>[k,r[i]]));
+let date=today(),tab='p',reg='',fil='',X=null,busy=0,openSet=new Set();
+const ERR={key:'This link is not valid any more. Take the link again from the Setup tab of the Sheet.',date:'This date cannot be read.'};
+function use(p){X=p&&{...p,daily:p.daily.map(r=>ob(C,r)),supply:p.supply.map(r=>ob(SC,r)),acts:p.acts.map(r=>ob(AC,r))}}
+function say(t,b){$('st').textContent=t;$('st').className=b?'bad':''}
+async function load(){const d=date,my=++busy;if(!S.id){draw();return}
+ use(S.days[d]);draw();say(X?`Updated ${dtm(X.at)}. Checking for new records…`:'Reading the records…');
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),45000);let a=null;
+ try{const r=await fetch('https://script.google.com/macros/s/'+S.id+'/exec',{method:'POST',signal:c.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({view:1,k:S.k,date:d})});a=await r.json()}catch(e){}clearTimeout(t);
+ if(my!==busy)return;
+ if(a&&a.ok){S.days[d]=a;const o=Object.keys(S.days).sort((x,y)=>S.days[y].at-S.days[x].at);o.slice(5).forEach(k=>delete S.days[k]);save();use(a);draw();say('Updated '+dtm(a.at))}
+ else{const e=a&&ERR[a.err]||'Could not connect. Check the internet and tap Refresh.';say(X?e+` Showing the records of ${dtm(X.at)}.`:e,1);draw()}}
+const row=(d,p)=>X.daily.find(r=>r.date===d&&r.plant===p);
+const inReg=()=>X.plants.filter(p=>!reg||p[1]===reg);
+function flagsP(r){const f=[];if(n(r.mxa)>n(r.mx))f.push(['',`${n(r.mxa)-n(r.mx)} of ${r.mxa} mixes not checked`]);if(n(r.bm))f.push(['',`${r.bm} item${n(r.bm)>1?'s':''} not filled`]);if(String(r.help).trim()&&!/^(none|no|nil|na|n\/a|-)\.?$/i.test(String(r.help).trim()))f.push(['r','Support needed: '+r.help]);return f}
+function flagsO(r){const f=[];if(n(r.act)&&n(r.rq)/n(r.act)>LIM)f.push(['r',`Quality rejection ${q(r.rq)} m³, ${pc(n(r.rq),n(r.act),2)}`]);else if(n(r.rq))f.push(['',`Quality rejection ${q(r.rq)} m³, ${pc(n(r.rq),n(r.act),2)}`]);if(n(r.ro))f.push(['',`Other rejection ${q(r.ro)} m³`]);if(n(r.al)>n(r.dn))f.push(['',`${n(r.al)-n(r.dn)} of ${r.al} activities open`]);return f}
+const FL=f=>f.map(x=>`<span class="fl ${x[0]}">${esc(x[1])}</span>`).join('');
+const bad=/^(not filled|pending|not done|not cast|not updated)$/i,good=/^(done|checked|up to date|cast)$/i,cl=t=>bad.test(t)?'no':good.test(t)?'ok':/will do|planned/i.test(t)?'wt':'';
+function body(d,p,o){const s=X.supply.filter(r=>r.date===d&&r.plant===p),a=X.acts.filter(r=>r.date===d&&r.plant===p),R=row(d,p);let h='<div class="bd">';
+ h+='<h3>Supply</h3>'+(s.length?s.map(r=>o?`<div class="o"><span>${esc(r.cust)}</span><span class="v">${q(r.act)} of ${q(r.vol)} m³</span><p>${esc([r.loc,r.grade,r.mode,r.inp==='No'&&'Not in plan'].filter(Boolean).join(', '))}${r.cast?`. Cubes: <span class="${cl(r.cast)}">${esc(r.cast)}</span>`:''}${n(r.rej)?`. <span class="no">Rejected ${q(r.rej)} m³ (${esc(r.rt)})</span>`:''}${r.why?'. '+esc(r.why):''}</p></div>`
+  :`<div class="o"><span>${esc(r.cust)}</span><span class="v">${q(r.vol)} m³</span><p>${esc([r.loc,r.grade,r.mode].filter(Boolean).join(', '))}. Mix: <span class="${cl(r.mix)}">${esc(r.mix)}</span>. Cubes: <span class="${cl(r.cube)}">${esc(r.cube)}</span>. FT: ${r.ft?esc(r.ft):'<span class="no">Not filled</span>'}</p></div>`).join(''):'<p class="mut">No supply entered.</p>');
+ h+='<h3>Activities</h3>'+(a.length?a.map(r=>{const v=o?r.o||r.p:r.p,k=o?r.on||r.pn:r.pn;return`<div class="o"><span>${esc(r.lab)}</span><span class="v ${cl(v)}">${esc(v)}</span>${k?`<p>${esc(k)}</p>`:''}</div>`}).join(''):'<p class="mut">No activity entered.</p>');
+ if(o&&R.note)h+=`<h3>Note</h3><p class="mut">${esc(R.note)}</p>`;return h+'</div>'}
+function missing(l){const g={};l.forEach(p=>(g[p[1]]=g[p[1]]||[]).push(p[0]));return'<ul class="nr">'+Object.entries(g).map(([r,v])=>`<li><b>${esc(r)}</b><span>${v.map(esc).join(', ')}</span></li>`).join('')+'</ul>'}
+const cell=(b,t,x='',bad)=>`<div><b class="${bad?'no':''}">${b}${x&&` <i>${x}</i>`}</b><span>${t}</span></div>`;
+function filters(c){return`<div class="fil"><select id="reg" aria-label="Region"><option value="">All regions</option>${[...new Set(X.plants.map(p=>p[1]))].map(r=>`<option${r===reg?' selected':''}>${esc(r)}</option>`).join('')}</select>${tab==='m'?'':`<button data-f="a" aria-pressed="${fil==='a'}">Needs attention (${c})</button>`}</div>`}
+function draw(){$('d').value=date;$('d').max=add(today(),2);const T=today(),pv=add(date,-1);
+ const L={p:date===T?'Today’s plan':'Plan, '+dm(date),o:date===T?'Yesterday’s outcome':'Outcome, '+dm(pv),m:F({month:'short',year:'numeric'}).format(D(date))};
+ document.querySelectorAll('nav button').forEach(b=>{b.textContent=L[b.dataset.t];b.setAttribute('aria-selected',b.dataset.t===tab)});
+ const M=$('main');if(!S.id){M.innerHTML='<div class="msg"><h2>Open your private link once</h2><p>The link is in the Sheet, tab “Setup”, row “MY REVIEW LINK”. After that this app opens by itself.</p></div>';say('');return}
+ if(!X){M.innerHTML='';return}
+ const P=inReg(),sm=(a,k)=>a.reduce((t,r)=>t+n(r[k]),0);
+ if(tab==='m')return month(M,P);
+ const o=tab==='o',d=o?pv:date,all=P.map(p=>[p,row(d,p[0])]),got=all.filter(x=>x[1]&&(o?x[1].or:x[1].pr)),R=got.map(x=>x[1]),fl=o?flagsO:flagsP,att=got.filter(x=>fl(x[1]).length),mis=all.filter(x=>o?x[1]&&!x[1].or:!x[1]).map(x=>x[0]),np=o?all.filter(x=>!x[1]).length:0;
+ let h='<div class="sum">';
+ if(o){const a=sm(R,'act'),k=sm(R,'rq');h+=cell(R.length,'Outcomes received','of '+(R.length+mis.length))+cell(q(a),'m³ dispatched','of '+q(sm(R,'plan')))+cell(pc(k,a,2),'Quality rejection',q(k)+' m³',a&&k/a>LIM)+cell(pc(sm(R,'dn'),sm(R,'al')),'Activities done')}
+ else h+=cell(R.length,'Plans received','of '+P.length)+cell(q(sm(R,'plan')),'m³ planned')+cell(sm(R,'sites'),'Customer sites')+cell(sm(R,'mx'),'Mixes checked','of '+sm(R,'mxa'));
+ h+='</div>'+filters(att.length);
+ const show=fil==='a'?att:got;
+ if(show.length)h+=show.map(([p,r])=>{const k=tab+d+p[0];return`<details data-k="${esc(k)}"${openSet.has(k)?' open':''}><summary><b>${esc(p[0])}</b><span class="v">${o?`${q(r.act)} of ${q(r.plan)} m³`:q(r.plan)+' m³'}</span><small>${esc(r.name||'No QI name')}</small><small>${o?dtm(r.or):`${n(r.sites)} site${n(r.sites)===1?'':'s'}, ${tm(r.pr)}`}</small>${FL(fl(r))}</summary>${openSet.has(k)?body(d,p[0],o):''}</details>`}).join('');
+ else h+=`<p class="mut">${fil==='a'&&got.length?'No plant needs attention.':o?'No outcome received yet.':'No plan received yet.'}</p>`;
+ if(mis.length)h+=`<h2>${o?'Plan given, outcome not received':'Plan not received'} (${mis.length})</h2>`+missing(mis);
+ if(np)h+=`<p class="mut">${np} plant${np>1?'s':''} had no plan for ${dm(d)}, so no outcome is due.</p>`;
+ M.innerHTML=h}
+function month(M,P){const mo=date.slice(0,7),T=today(),G=r=>{const s=k=>r.reduce((t,x)=>t+n(x[k]),0);return{p:r.filter(x=>x.pr).length,ms:r.filter(x=>x.pr&&!x.or&&x.date<T).length,plan:s('plan'),act:s('act'),rq:s('rq'),mx:s('mx'),mxa:s('mxa'),dn:s('dn'),al:s('al')}};
+ const A=X.daily.filter(r=>r.date.slice(0,7)===mo),rows=P.map(p=>[p[0],G(A.filter(r=>r.plant===p[0]))]),t=G(A.filter(r=>P.some(p=>p[0]===r.plant)));
+ const tr=(nm,g,c)=>`<tr class="${c}"><td>${esc(nm)}</td><td>${g.p}</td><td class="${g.ms?'no':''}">${g.ms}</td><td>${q(g.plan)}</td><td>${q(g.act)}</td><td class="${g.act&&g.rq/g.act>LIM?'no':''}">${pc(g.rq,g.act,2)}</td><td>${pc(g.mx,g.mxa)}</td><td>${pc(g.dn,g.al)}</td></tr>`;
+ M.innerHTML=filters(0)+`<div class="tw"><table><thead><tr><th>Plant</th><th>Plans</th><th>Outcome missed</th><th>Planned m³</th><th>Actual m³</th><th>Quality rejection</th><th>Mixes checked</th><th>Activities done</th></tr></thead><tbody>${tr('All plants',t,'tot')+rows.sort((a,b)=>!a[1].p-!b[1].p).map(r=>tr(...r,'')).join('')}</tbody></table></div><p class="mut">Quality rejection above 0.3% is shown in red.</p>`}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;draw();scrollTo(0,0)}};
+$('main').onclick=e=>{const b=e.target.closest('[data-f]');if(b){fil=fil?'':'a';draw()}};
+$('main').onchange=e=>{if(e.target.id==='reg'){reg=e.target.value;draw()}};
+$('main').addEventListener('toggle',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.open){openSet.add(k);if(!e.target.querySelector('.bd')){const o=k[0]==='o';e.target.insertAdjacentHTML('beforeend',body(k.slice(1,11),k.slice(11),o))}}else openSet.delete(k)},true);
+const go=d=>{if(d){date=d;load()}};$('bk').onclick=()=>go(add(date,-1));$('fw').onclick=()=>{if(date<add(today(),2))go(add(date,1))};$('d').onchange=e=>go(e.target.value);$('ref').onclick=load;
+let day=today(),hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now();return}const t=today();if(t!==day){if(date===day)date=t;day=t;load()}else if(Date.now()-hid>60000)load()});
+addEventListener('hashchange',()=>location.reload());
+let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('ins').hidden=false});$('ins').onclick=async()=>{if(ip){ip.prompt();await ip.userChoice;ip=null;$('ins').hidden=true}};addEventListener('appinstalled',()=>{$('ins').hidden=true});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+load();
+</script></body></html>
