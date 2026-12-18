@@ -18,7 +18,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 </style></head><body>
 <style>
 header{background:var(--sky);color:#10223a;padding:18px 16px 0}
-.in{max-width:720px;margin:0 auto}
+.in{max-width:1000px;margin:0 auto}
 h1{font-size:32px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}.top .btn{background:#10223a;color:#fff;border:0;flex:none}.insh{margin:8px 0 0;font-size:15px;font-weight:500}
 .who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
 .who label{font-size:14px;font-weight:600}
@@ -62,6 +62,17 @@ dialog::backdrop{background:#0b1726cc}
 .sh .bs .btn{flex:1}
 .md{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-size:14px;font-weight:600}.tel{color:inherit;font-weight:600;display:inline-block;padding:6px 0}.gr{border-top:1px solid var(--line);padding-top:10px;margin-top:4px}.cn{font-size:17px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}p.lb{margin-top:10px;margin-bottom:-4px}.sup .seg button{padding:6px 4px}.gr input{margin-top:6px}
 .btn.up{background:#ff7a1a;border-color:#ff7a1a;color:#10223a;min-height:48px}.q{white-space:nowrap;font-size:18px}.tag{color:var(--no);font-weight:600;font-size:15px}
+.sr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40%);gap:8px 10px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.sr>.gls{grid-column:1/-1}.sc{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}.sc .cn,.lq{flex:1 0 100%}.lq{font-size:13px!important}.lq input{height:44px;margin-top:2px}.sc p:empty{display:none}.sc p{font-size:14px;color:var(--mut);margin:0;overflow-wrap:anywhere}.sc .tel{padding:2px 0}.sc .cn{font-size:16px;line-height:1.25;display:block;overflow-wrap:anywhere}
+.lk{border:0;background:none;padding:0 14px 0 0;min-height:40px;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.gl{display:grid;grid-template-columns:minmax(0,1fr) 76px 168px;gap:6px;align-items:center;padding:4px 0}.gl+.gl{border-top:1px dashed var(--line)}.gl.ev{grid-template-columns:minmax(0,1fr) 66px 66px 84px}
+.gi{line-height:1.25;font-size:14px;color:var(--mut);overflow-wrap:anywhere}.gi b{color:var(--ink);font-size:15px;font-weight:700;display:block}.gi i{font-style:normal;font-weight:600;color:var(--ink);white-space:nowrap}
+.seg.s{margin:0;gap:4px;flex-wrap:nowrap}.seg.s button{padding:0 1px;font-size:13px;min-height:44px;border-radius:7px}.gl input{height:44px;padding:0 8px;text-align:right}.gl .full{grid-column:1/-1}.gl .full input{text-align:left}.gl .full .seg{margin-top:0}
+.sr.hd{position:sticky;top:0;background:var(--bg);z-index:2;padding:6px 0;border:0;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mut);line-height:1.2}.sr.hd .gl{padding:0}.sr.hd .w{display:none}.none{color:var(--mut);text-align:center;font-size:13px}
+@media(min-width:760px){.sr{grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,2.9fr);gap:8px 16px}.sr>.gls{grid-column:3}.sr.hd .w{display:block}.gl{grid-template-columns:minmax(0,1fr) 132px 236px;gap:12px}.seg.s button{font-size:14px}
+.gl.ev{grid-template-columns:minmax(0,1fr) 78px 78px 104px minmax(0,1.1fr)}.gl.ev .rk{grid-column:auto}.sr.evr{grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,3.2fr)}
+#main .row:not(.h){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 20px;align-items:center}#main .row:not(.h)>*{grid-column:1}#main .row:not(.h)>.seg{grid-column:2;grid-row:1/span 2;margin:0}#main .row:not(.h)>input{grid-column:2}}
+@media(max-width:379px){.gl{grid-template-columns:minmax(0,1fr) 70px 148px;gap:5px}.seg.s{gap:3px}.gl.ev{grid-template-columns:minmax(0,1fr) 58px 58px 78px}main{padding-left:12px;padding-right:12px}}
 #rl .row{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0}#rl p{grid-column:1}progress{width:100%;height:12px;accent-color:#ff7a1a}
 </style>
 <main class="in" id="main"></main>
@@ -96,10 +107,14 @@ function place(t){const cut=/([A-Za-z]{5,})\s*(…|\.{2,})/g,l=' '+t.toLowerCase
  for(const m of t.matchAll(cut)){const i=LOW.findIndex(k=>k.startsWith(m[1].toLowerCase()));if(i>=0)return LOC[i]}
  const w=l.trim().split(' ');for(let i=w.length-1;i>=0;i--)for(const q of [w[i-1]?w[i-1]+' '+w[i]:'',w[i]]){if(q.length<7)continue;const j=LOW.findIndex(k=>k.length>6&&k[0]===q[0]&&dist(q,k)<=(k.length>7?2:1));if(j>=0)return LOC[j]}
  return''}
-function split(cust,site){const known=S.locs?.[ak(cust)+'|'+ak(site)],m=cust.match(/^(.*\S)\s*[-–—]\s*([A-Za-z][A-Za-z .]{2,24})$/);let loc='',name=cust;
- if(m){const p=place(m[2]);if(p||!/ltd|limited|pvt|llp|phase|tower|group|jv/i.test(m[2])){loc=p||m[2].trim();name=m[1]}}
- if(!loc)loc=place(site);if(!loc){const c=site.match(/,\s*([A-Z][a-z]+)$/);if(c&&!CITY.includes(c[1].toLowerCase()))loc=c[1]}
- return{cust:name.replace(/\bPRIVATE\b/gi,'Pvt').replace(/\bLIMITED\b/gi,'Ltd').replace(/\bLTD\b\.?/gi,'Ltd'),loc:known||loc,src:site}}
+function split(cust,site,any){const known=S.locs?.[ak(cust)+'|'+ak(site)];let loc='',name=cust.replace(/[A-Za-z]{7,}/g,fixW),who='';
+ for(let k=0;k<3&&!loc;k++){const m=name.match(/^(.*\S)\s*[-–—]\s*([A-Za-z][A-Za-z .]{2,24})$/);if(!m)break;const p=place(m[2]);if(p)loc=p;else if(/ltd|limited|pvt|llp|phase|tower|group|jv/i.test(m[2]))break;else who=who||m[2].trim();name=m[1]}
+ if(!loc)loc=place(site);if(!loc){const p=(name.match(/\s([A-Za-z]{4,})$/)||[])[1];if(p&&LOW.includes(p.toLowerCase()))loc=place(p)}if(!loc){const c=site.match(/,\s*([A-Z][a-z]+)$/);if(c&&!CITY.includes(c[1].toLowerCase()))loc=c[1]}
+ if(!loc&&any&&/[a-z]{3}/i.test(site)&&site.length<33)loc=site;const guess=!loc&&!known&&!!who;
+ return{cust:name.replace(/\bPRIVATE\b/gi,'Pvt').replace(/\bLIMITED\b/gi,'Ltd').replace(/\bLTD\b\.?/gi,'Ltd'),loc:known||loc||who,src:site||(guess?who:''),ask:guess}}
+// company names that the reader gets one letter wrong
+const BRAND='Shapoorji,Pallonji,Rustomjee,Kalpataru,Hiranandani,Ahluwalia,Capacite,Godrej Properties'.split(',');
+function fixW(w){const l=w.toLowerCase(),k=BRAND.find(b=>b.toLowerCase()!==l&&Math.abs(b.length-w.length)<2&&dist(b.toLowerCase(),l)===1);return k?(w===w.toUpperCase()?k.toUpperCase():k):w}
 const gradeOf=g=>g.replace(/[\s\/-]*\bnormal\b/i,'').replace(/-(?=[A-Z])/,' ').trim()||g;
 const CUBE={P:'Plant',S:'Site',B:'Plant + site',N:'Not planned'};
 // one card per customer and location, with its grades inside
@@ -118,7 +133,7 @@ const prevDay=(d,k=1)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()-k);re
 function pick(){if(sample)R=tab==='e'?demoR:T;else R=tab==='e'?(pin&&S.recs[pin])||past()[0]||fresh(prevDay(T.date),T.plant):T}
 function open(date,plant,day){sample=false;pin=day||'';T=S.recs[date+'|'+plant]||fresh(date,plant);if(!T.name)T.name=S.me.name||'';render()}
 function touch(){if(sample)return;if(R.plant)S.recs[key()]=R;store()}
-const seg=(p,v,o)=>`<div class="seg">${o.map(([k,l,c])=>`<button data-set="${p}" data-v="${k}" aria-pressed="${v===k}" class="${c} ${v===k?'on':''}">${l}</button>`).join('')}</div>`;
+const seg=(p,v,o,c='',l='')=>`<div class="seg ${c}"${l?` role="group" aria-label="${l}"`:''}>${o.map(([k,l,c])=>`<button data-set="${p}" data-v="${k}" aria-pressed="${v===k}" class="${c} ${v===k?'on':''}">${l}</button>`).join('')}</div>`;
 const ginp=(g,f,v,ph,a='')=>`<input id="i-supply-${g[0]}-${f}" data-g="${g.join()}" data-f="${f}" value="${esc(v)}" placeholder="${esc(ph||'')}" ${a}>`;
 const inp=(p,v,ph,a='')=>`<input id="i-${p.replace(/\./g,'-')}" data-p="${p}" value="${esc(v)}" placeholder="${esc(ph||'')}" ${a}>`;
 const num='type="number" inputmode="decimal" min="0" step="any"';
@@ -144,7 +159,10 @@ function missing(r,k){const m=[];if(!r.plant)m.push('Plant');if(!r.name.trim())m
 
 const PSB=s=>'PSB'.includes(s.cube||'-');
 const cubeQ=(s,i,ev)=>ev&&!s.x?(PSB(s)?`<p class="lb">Cubes planned: ${CUBE[s.cube].toLowerCase()}</p>${seg(`supply.${i}.ce`,s.ce,[['done','Cast','g'],['no','Not cast','r']])}`:''):`<p class="lb">Cube casting</p>${seg(`supply.${i}.cube`,s.cube,[['P','Plant','g'],['S','Site','g'],['B','Both','g'],['N','None','n']])}`;
-const MODES=['Pump','Dump','Boom','Crane','Manual'],tel=v=>String(v||'').replace(/\D/g,''),ph5=v=>{const d=tel(v);return d.length===10?d.slice(0,5)+' '+d.slice(5):String(v||'').trim()};
+const ftC=(g,s)=>`<div>${ginp(g,'ft',s.ft||'','FT name','list="fts" autocomplete="off" aria-label="Field technician at this site"')}</div>`;
+const gInfo=(q,x='')=>`<div class="gi"><b>${esc(q.grade)||'Grade?'}</b><i>${n(q.vol)?f1(n(q.vol)):'?'} m³</i>${q.mode?' '+esc(q.mode):''}${x}</div>`;
+const hdr=(c,l)=>`<div class="sr hd ${c}"><span class="w">Customer</span><span class="w">FT at site</span><div class="gls"><div class="gl ${c?'ev':''}">${l.map(t=>`<span class="${t==='Remark'?'w':''}">${t}</span>`).join('')}</div></div></div>`;
+const MODES=['Pump','Client pump','Dump','Boom','Crane','Manual'],tel=v=>String(v||'').replace(/\D/g,''),ph5=v=>{const d=tel(v);return d.length===10?d.slice(0,5)+' '+d.slice(5):String(v||'').trim()};
 const phL=s=>s.ph?`<a class="tel" href="tel:${esc(tel(s.ph).length===10?'+91'+tel(s.ph):tel(s.ph))}">${esc(ph5(s.ph))}</a>`:'';
 const modeQ=(q,i)=>`<label>Mode<select id="i-supply-${i}-mode" data-p="supply.${i}.mode">${['',...new Set([...MODES,q.mode].filter(Boolean))].map(o=>`<option ${o===(q.mode||'')?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
 const phQ=(g,s)=>`<label class="c6">Client mobile${ginp(g,'ph',s.ph||'','10 digit number','type="tel" inputmode="tel" maxlength="16"')}</label>`;
@@ -158,9 +176,11 @@ function morning(){const L=R.lock,t=tot(R),p=past()[0],c=R.cubes;
  ${op.length&&!R.carried?`<div class="note">${op.length} item${op.length>1?'s':''} from ${dLong(p.date)} ${op.length>1?'are':'is'} not closed.<br><button class="btn" data-a="carry">Add to today’s plan</button></div>`:''}
  <section><h2>Today’s supply <small id="sT">${head1(t)}</small></h2>
  <div class="bs" style="margin:0 0 12px"><button class="btn up" data-a="pic">Upload schedule picture</button></div>
- ${groups(R).map(g=>{const s=R.supply[g[0]],op=g.some(i=>R.supply[i].open!==false);return`<div class="sup">${op?`<label class="c6">Customer${ginp(g,'cust',s.cust,'','list="custs"')}</label><label class="c6">Location${ginp(g,'loc',s.loc,'e.g. Dadar, Turbhe','list="locs"')}</label>${phQ(g,s)}`:`<div class="c6"><b class="cn">${esc(s.cust)}</b><p>${esc(s.loc)}${s.ph?(s.loc?' · ':'')+phL(s):''}</p></div>${locQ(g,s)}`}${ftQ(g,s)}
- ${g.map(i=>{const q=R.supply[i];return`<div class="c6 gr">${op?`<div class="g3"><label>Grade${inp(`supply.${i}.grade`,q.grade,'M30','list="grades"')}</label><label>Volume, m³${inp(`supply.${i}.vol`,q.vol,'',num)}</label>${modeQ(q,i)}</div>${g.length>1?`<button class="del" data-del="supply.${i}">Remove this grade</button>`:''}`:`<div class="h"><b>${esc(q.grade)}${q.mode?` <span class="md">${esc(q.mode)}</span>`:''}</b><b class="q">${f1(n(q.vol))} m³</b></div>`}${seg(`supply.${i}.mix`,q.mix,[['Y','Mix checked','g'],['N','Mix pending','o']])}${cubeQ(q,i)}</div>`}).join('')}
- <div class="c6 bs">${op?`<button class="btn" data-a="closeG" data-i="${g}">Save</button><button class="btn" data-a="addG" data-i="${g}">Add grade</button>`:`<button class="btn" data-a="openG" data-i="${g}">Edit</button>`}<button class="del" data-a="delG" data-i="${g}">Remove customer</button></div></div>`}).join('')}
+ ${R.supply.some(q=>q.open===false)?hdr('',['Grade, m³','Mix checked','Cube casting']):''}
+ ${groups(R).map(g=>{const s=R.supply[g[0]],op=g.some(i=>R.supply[i].open!==false);if(!op)return`<div class="sr"><div class="sc"><b class="cn">${esc(s.cust)}</b><p>${esc(s.loc)}${s.ph?(s.loc?' · ':'')+phL(s):''}</p><button class="lk" data-a="openG" data-i="${g}">Edit</button>${s.loc&&!s.ask?'':`<label class="lq">${s.src?'Location? Picture says “'+esc(s.src)+'”':'Location is missing'}${ginp(g,'loc',s.loc,'e.g. Dadar','list="locs"')}</label>`}</div>${ftC(g,s)}<div class="gls">${g.map(i=>{const q=R.supply[i];return`<div class="gl">${gInfo(q)}${seg(`supply.${i}.mix`,q.mix,[['Y','Yes','g'],['N','No','o']],'s','Mix checked')}${seg(`supply.${i}.cube`,q.cube,[['P','Plant','g'],['S','Site','g'],['B','Both','g'],['N','None','n']],'s','Cube casting')}</div>`}).join('')}</div></div>`;
+ return`<div class="sup" style="margin-top:10px"><label class="c6">Customer${ginp(g,'cust',s.cust,'','list="custs"')}</label><label class="c3">Location${ginp(g,'loc',s.loc,'e.g. Dadar, Turbhe','list="locs"')}</label>${phQ(g,s).replace('c6','c3')}${ftQ(g,s)}
+ ${g.map(i=>{const q=R.supply[i];return`<div class="c6 gr"><div class="g3"><label>Grade${inp(`supply.${i}.grade`,q.grade,'M30','list="grades"')}</label><label>Volume, m³${inp(`supply.${i}.vol`,q.vol,'',num)}</label>${modeQ(q,i)}</div>${g.length>1?`<button class="del" data-del="supply.${i}">Remove this grade</button>`:''}${seg(`supply.${i}.mix`,q.mix,[['Y','Mix checked','g'],['N','Mix pending','o']])}${cubeQ(q,i)}</div>`}).join('')}
+ <div class="c6 bs"><button class="btn" data-a="closeG" data-i="${g}">Save</button><button class="btn" data-a="addG" data-i="${g}">Add grade</button><button class="del" data-a="delG" data-i="${g}">Remove customer</button></div></div>`}).join('')}
  <div class="bs"><button class="btn" data-a="addS">Add customer</button>${R.supply.length?'':`<button class="btn" data-set="noSup" data-v="1" aria-pressed="${R.noSup}">${R.noSup?'No supply today – selected':'No supply today'}</button>`}</div></section>
  <section><h2>Plant checks</h2>${R.checks.map((x,i)=>x.id==='own'?'':`<div class="row"><b>${esc(x.label)}</b>${seg(`checks.${i}.m`,x.m,[['done','Done','g'],['plan','Will do today','o'],['na','Not applicable','n']])}${x.m&&x.m!=='na'?inp(`checks.${i}.note`,x.note,(CHECKS.find(k=>k[0]===x.id)||[])[2]||'Remark','aria-label="Remark"'):''}</div>`).join('')}</section>
  <section><h2>My visits today</h2>${R.visits.map((v,i)=>`<div class="sup"><label class="c6">Site / customer${inp(`visits.${i}.site`,v.site,'','list="custs"')}</label><label class="c4">Purpose${v.own?inp(`visits.${i}.purpose`,v.purpose,'Type the purpose','maxlength="60"'):`<select id="i-visits-${i}-purpose" data-p="visits.${i}.purpose">${['',...purps()].map(o=>`<option ${o===v.purpose?'selected':''}>${esc(o)}</option>`).join('')}<option value="__own">Other – type your own…</option></select>`}</label><label class="c2">Time${inp(`visits.${i}.time`,v.time,'','type="time"')}</label><button class="del c6" data-del="visits.${i}" style="text-align:left">Remove visit</button>${v.own?`<button class="del c6" data-a="pickP" data-i="${i}" style="text-align:left;color:var(--ink)">Choose purpose from the list</button>`:''}</div>`).join('')}
@@ -176,7 +196,8 @@ function evening(){if(!R.mAt)return`<section><h2>No earlier plan to update</h2><
  const why=(p,v,st)=>st?inp(p,v,st==='no'?'Reason and new date':'Remark (optional)',`aria-label="${st==='no'?'Reason':'Remark'}" maxlength="250"`):'';
  return`<section><h2>${sample||R.date===prevDay(T.date)?'Yesterday’s outcome':'Outcome'}</h2><p>Plan of <b>${dLong(R.date)}</b>. Mark what was done against it.${R.eAt?' Last updated '+tm(R.eAt)+'.':''}</p></section>
  <section><h2>Supply: plan and actual <small id="eT">${f1(t.A)} of ${f1(t.v)} m³</small></h2>
- ${groups(R).map(g=>{const s=R.supply[g[0]];return`<div class="sup">${s.x?`<label class="c6">Customer (not in the plan)${ginp(g,'cust',s.cust,'','list="custs"')}</label><label class="c6">Location${ginp(g,'loc',s.loc,'','list="locs"')}</label>`:`<div class="c6 h"><div><b class="cn">${esc(s.cust)||'Customer'}</b><p>${esc(s.loc)}${s.ph?(s.loc?' · ':'')+phL(s):''}</p></div><button class="btn" data-a="same" data-i="${g}">Same as plan</button></div>`}${ftQ(g,s)}
+ ${R.supply.some(q=>!q.x)?hdr('evr',['Grade, plan m³','Actual m³','Rejected m³','Cubes cast','Remark']):''}
+ ${groups(R).map(g=>{const s=R.supply[g[0]];if(!s.x)return`<div class="sr evr"><div class="sc"><b class="cn">${esc(s.cust)||'Customer'}</b><p>${esc(s.loc)}${s.ph?(s.loc?' · ':'')+phL(s):''}</p><button class="lk" data-a="same" data-i="${g}">Same as plan</button></div>${ftC(g,s)}<div class="gls">${g.map(i=>{const q=R.supply[i];return`<div class="gl ev">${gInfo(q,PSB(q)?`<br>Cubes: ${CUBE[q.cube].toLowerCase()}`:'')}${inp(`supply.${i}.act`,q.act,'',num+' aria-label="Actual m³"')}${inp(`supply.${i}.rej`,q.rej,'0',num+' aria-label="Rejected m³"')}${PSB(q)?seg(`supply.${i}.ce`,q.ce,[['done','Yes','g'],['no','No','r']],'s','Cubes cast'):'<span class="none">None</span>'}<div class="full rk">${inp(`supply.${i}.why`,q.why,'Remark','aria-label="Remark"')}</div>${n(q.rej)?`<div class="full">${seg(`supply.${i}.rw`,q.rw,[['Q','Quality reason','r'],['O','Other reason','o']])}<p class="hint">Other: traffic, TM or pump breakdown, time over.</p></div>`:''}${q.mix!=='Y'||q.mixE?`<div class="full">${seg(`supply.${i}.mix`,q.mix,[['Y','Mix checked','g'],['N','Mix not checked','r']])}</div>`:''}</div>`}).join('')}</div></div>`;return`<div class="sup">${s.x?`<label class="c6">Customer (not in the plan)${ginp(g,'cust',s.cust,'','list="custs"')}</label><label class="c6">Location${ginp(g,'loc',s.loc,'','list="locs"')}</label>`:`<div class="c6 h"><div><b class="cn">${esc(s.cust)||'Customer'}</b><p>${esc(s.loc)}${s.ph?(s.loc?' · ':'')+phL(s):''}</p></div><button class="btn" data-a="same" data-i="${g}">Same as plan</button></div>`}${ftQ(g,s)}
  ${g.map(i=>{const q=R.supply[i];return`<div class="c6 gr">${q.x?`<div class="g2"><label>Grade${inp(`supply.${i}.grade`,q.grade,'M30','list="grades"')}</label>${modeQ(q,i)}</div>`:`<div class="h"><b>${esc(q.grade)}${q.mode?` <span class="md">${esc(q.mode)}</span>`:''}</b><p>Planned ${f1(n(q.vol))} m³</p></div>`}<div class="g2"><label>Dispatched, m³${inp(`supply.${i}.act`,q.act,'',num)}</label><label>Rejected, m³${inp(`supply.${i}.rej`,q.rej,'0',num)}</label></div>
  ${n(q.rej)?`${seg(`supply.${i}.rw`,q.rw,[['Q','Quality reason','r'],['O','Other reason','o']])}<p>Other: traffic, TM or pump breakdown, time over.</p>`:''}
  ${q.mix!=='Y'||q.mixE?seg(`supply.${i}.mix`,q.mix,[['Y','Mix checked','g'],['N','Mix not checked','r']]):''}${cubeQ(q,i,1)}
@@ -257,16 +278,19 @@ const flat=s=>s.toLowerCase().replace(/[^a-z]/g,''),plantOf=t=>{const l=Object.v
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const me=++job;got=null;
  $('rt').textContent='Reading schedule';$('rx').textContent='Cancel';$('rm').textContent=window.readSchedule?'Reading the picture…':'Starting the reader…';$('rp').hidden=false;$('rp').removeAttribute('value');$('rw').hidden=$('ru').hidden=true;$('rl').innerHTML='';$('rd').showModal();
  try{await loadOcr();if(me!==job)return;$('rm').textContent='Reading the picture…';const r=await window.readSchedule(f,v=>{if(me===job)$('rp').value=v});if(me!==job)return;if(!r.rows.length)throw Error('format');review(r)}
- catch(x){if(me!==job)return;$('rp').hidden=true;$('rt').textContent='Schedule not read';$('rx').textContent='Close';$('rm').textContent=x.message==='load'?'This page did not load fully. Open the link again on a good network, then upload the picture.':x.message==='small'?'This picture is too small to read. Open it in WhatsApp, save the full picture, then upload that.':/format/.test(x.message)?'No schedule table was found. Use the original plant schedule picture, not a photo of a screen, or add the customers by hand.':'The reader could not start in this browser. Use the latest Chrome, or add the customers by hand. ('+(x.message||x)+')'}};
-function review(r){got=r;got.sup=[];r.rows.forEach(x=>{const z=split(x.cust,x.site),g=gradeOf(x.grade),md=x.mode?x.mode[0].toUpperCase()+x.mode.slice(1).toLowerCase():'',o=got.sup.find(q=>ak(q.cust)===ak(z.cust)&&ak(q.loc)===ak(z.loc)&&(z.loc||q.src===z.src)&&ak(q.grade)===ak(g)&&q.mode===md);if(o&&n(x.vol))o.vol=f1(n(o.vol)+n(x.vol));else got.sup.push({...row(),...z,orig:x.cust,mode:md,ph:x.phone||'',grade:g,vol:x.vol,open:!(x.cust&&g&&n(x.vol)),ask:!z.loc})});const gg=groups({supply:got.sup});gg.forEach(g=>{const p=got.sup[g[0]].ph||got.sup[g.find(i=>got.sup[i].ph)]?.ph||'';g.forEach(i=>got.sup[i].ph=p)});const np=r.rows.filter(x=>!x.phone||!x.phOk).length,nl=gg.filter(g=>!got.sup[g[0]].loc).length;const pl=plantOf(r.plant),w=[];got.pl=pl||R.plant;got.dt=r.date||R.date;
- const bad=r.rows.filter(x=>!n(x.vol)||!x.cust||!x.grade),okT=r.total!=null&&Math.abs(r.sum-r.total)<.05&&r.orders===r.rows.length;
+ catch(x){if(me!==job)return;$('rp').hidden=true;$('rt').textContent='Schedule not read';$('rx').textContent='Close';$('rm').textContent=x.message==='load'?'This page did not load fully. Open the link again on a good network, then upload the picture.':x.message==='small'?'This picture is too small to read. Open it in WhatsApp, save the full picture, then upload that.':/format/.test(x.message)?'Customer, grade and quantity were not found in this picture. Use a clear picture of the full schedule with its column headings, not a cropped part of it, or add the customers by hand.':'The reader could not start in this browser. Use the latest Chrome, or add the customers by hand. ('+(x.message||x)+')'}};
+function review(r){const pm=r.rows.map(x=>x.plant?plantOf(x.plant):''),ps=[...new Set(pm.filter(Boolean))];let many='';
+ if(ps.length>1){if(!ps.includes(R.plant)){got=null;$('rp').hidden=true;$('rx').textContent='Close';$('rt').textContent='Select your plant first';$('rm').textContent=`This picture has ${ps.length} plants: ${ps.join(', ')}. Close this, select your plant at the top, then upload again.`;return}
+  const l=r.rows.filter((x,i)=>pm[i]===R.plant||(!pm[i]&&!r.rows[i].plant));many=`The picture has ${ps.length} plants. Only the ${l.length} orders of ${R.plant} are taken.`;r={...r,rows:l,total:null,plant:R.plant,sum:l.reduce((a,x)=>a+n(x.vol),0)}}
+ got=r;got.sup=[];r.rows.forEach(x=>{const z=split(x.cust,x.site,r.any),g=gradeOf(x.grade),md=x.mode?x.mode[0].toUpperCase()+x.mode.slice(1).toLowerCase():'',o=got.sup.find(q=>ak(q.cust)===ak(z.cust)&&ak(q.loc)===ak(z.loc)&&(z.loc||q.src===z.src)&&ak(q.grade)===ak(g)&&q.mode===md);if(o&&n(x.vol))o.vol=f1(n(o.vol)+n(x.vol));else got.sup.push({...row(),...z,orig:x.cust,mode:md,ph:x.phone||'',grade:g,vol:x.vol,open:!(x.cust&&g&&n(x.vol)),ask:!z.loc||z.ask})});const gg=groups({supply:got.sup});gg.forEach(g=>{const p=got.sup[g[0]].ph||got.sup[g.find(i=>got.sup[i].ph)]?.ph||'';g.forEach(i=>got.sup[i].ph=p)});const np=r.cols&&r.cols.phone===undefined?0:r.rows.filter(x=>!x.phone||!x.phOk).length,nl=gg.filter(g=>got.sup[g[0]].ask).length,ng=r.rows.filter(x=>x.gOk===false);const pl=plantOf(r.plant)||plantOf(r.title||''),w=many?[many]:[],off=r.date?Math.abs(new Date(r.date+'T12:00')-new Date(R.date+'T12:00'))/864e5:0;got.pl=pl||R.plant;got.dt=r.date&&off<3.5?r.date:R.date;
+ const bad=r.rows.filter(x=>!n(x.vol)||!x.cust||!x.grade),okT=r.total!=null&&Math.abs(r.sum-r.total)<.05&&(r.orders==null||r.orders===r.rows.length);
  const target=S.recs[got.dt+'|'+got.pl]||(got.dt===R.date&&(got.pl===R.plant||!R.plant)?R:null);got.lock=!!target?.lock;
- if(!okT)w.push(r.total==null?'The printed total was not read. Check every quantity.':`Picture says ${r.orders} orders, ${f1(r.total)} m³. Read: ${r.rows.length} orders, ${f1(r.sum)} m³. Check the list before using it.`);
- if(nl)w.push(`Location is not clear for ${nl} customer${nl>1?'s':''}. Fill it once in the plan; the app remembers it next time.`);if(np)w.push(`Client mobile is not clear in ${np} order${np>1?'s':''}. Check it against the picture.`);if(bad.length)w.push(`${bad.length} order${bad.length>1?'s':''} incomplete. These open for editing.`);
+ if(!okT)w.push(r.total==null?'No total to compare with. Check every quantity.':`Picture total is ${r.orders==null?'':r.orders+' orders, '}${f1(r.total)} m³. Read: ${r.rows.length} orders, ${f1(r.sum)} m³. Check the list before using it.`);if(ng.length)w.push(`Check the grade of ${ng.map(x=>x.cust||x.grade).join(', ')}.`);
+ if(nl)w.push(`Location is missing or not clear for ${nl} customer${nl>1?'s':''}. Fill it once in the plan; the app remembers it next time.`);if(np)w.push(`Client mobile is not clear in ${np} order${np>1?'s':''}. Check it against the picture.`);if(bad.length)w.push(`${bad.length} order${bad.length>1?'s':''} incomplete. These open for editing.`);
  if(!pl)w.push(`Plant name “${r.plant||'blank'}” is not in the list.${R.plant?' Orders will go to '+R.plant+'.':' Select the plant after this.'}`);else if(R.plant&&pl!==R.plant)w.push(`This schedule is for ${pl}, not ${R.plant}. The app will switch to ${pl}.`);
- if(r.date&&r.date!==R.date)w.push(`The schedule date is ${dLong(r.date)}. The app will switch to that date.`);
+ if(r.date&&r.date!==R.date)w.push(got.dt===r.date?`The schedule date is ${dLong(r.date)}. The app will switch to that date.`:`The picture shows the date ${dLong(r.date)}. Check that this is the right schedule. The orders will go to ${dLong(R.date)}.`);
  if(got.lock)w.push('This day’s plan is already shared. Close this, tap Edit plan, then upload again.');else if(target?.supply.length)w.push(`The supply already in the plan will be replaced. Mix check, cube and FT entries are kept for matching ones.`);
- $('rp').hidden=true;$('rx').textContent='Cancel';$('rt').textContent=`${pl||r.plant||'Schedule'}, ${dLong(got.dt)}`;$('rm').textContent=okT?`${r.rows.length} orders, ${f1(r.sum)} m³. This matches the total printed on the picture.`:'';
+ $('rp').hidden=true;$('rl').innerHTML='';$('rx').textContent='Cancel';$('rt').textContent=`${pl||R.plant||'Schedule'}, ${dLong(got.dt)}`;$('rm').textContent=okT?`${r.rows.length} orders, ${f1(r.sum)} m³. This matches the total printed on the picture.`:'';
  $('rw').hidden=!w.length;$('rw').textContent=w.join(' ');$('ru').hidden=got.lock;$('ru').textContent=`Use these ${gg.length} customer sites`;
  $('rl').innerHTML=gg.map(g=>{const q=got.sup[g[0]];return`<div class="row"><b>${esc(q.cust)||'Customer not read'}</b><b class="q">${f1(g.reduce((a,i)=>a+n(got.sup[i].vol),0))} m³</b><p>${q.loc?esc(q.loc):'<span class="tag">Location?</span>'} ${q.ph?' · '+esc(ph5(q.ph)):''}</p><p>${g.map(i=>esc(got.sup[i].grade)+' '+(got.sup[i].vol||'?')+' m³'+(got.sup[i].mode?' '+esc(got.sup[i].mode):'')).join(', ')}</p></div>`}).join('')}
 $('rx').onclick=()=>$('rd').close();$('rd').onclose=()=>{if(!$('rd').open)job++};
@@ -457,8 +481,161 @@ window.__ocr={"worker": "/*! For license information please see worker.min.js.LI
     return out.map(g => ({ ...g, h: g.b - g.t + 1 })).filter(g => g.h < h * .95 && g.h * g.w > 12).map(g => g.h < th * .5 ? '.' : g.w / g.h < .62 ? '1' : '#');
   }
   const fit = (gl, txt) => { const o = txt.replace(/[^\d]/g, '').replace(/1/g, '').split(''); if (gl.filter(g => g === '#').length !== o.length) return ''; return gl.map(g => g === '#' ? o.shift() : g).join('') };
-  window.readSchedule = async (file, onP) => {
-    prog = onP || prog; const p = await prep(file), w = await worker();
+  // ---------- any other table: finds the columns by their lines or gaps, then by heading and content
+  const MODE = /(client|customer|own|party)?\W*\b(pump|dump|boom|crane|manual|chute|direct)/i, GR = /^\W*(M\s?-?\s?[\dOS]{1,3}(\.\d)?|CLSM|PQC|DLC|PCC|FF|SCC|MORTAR|GROUT|SCREED)(?![a-z]{3})/i;
+  const lev = (a, b) => { let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = q } return p[b.length] };
+  const near = (s, l) => s.split(/[^a-z]+/).some(w => w.length > 3 && l.some(k => Math.abs(w.length - k.length) < 2 && lev(w, k) < 2));
+  function role(t) {
+    const s = ' ' + t.toLowerCase().replace(/³/g, '3').replace(/\s+/g, ' ').trim() + ' '; if (s.length < 4 || s.length > 46) return '';
+    if (/mob|phone|contact|cell|whats/.test(s) || near(s, ['mobile', 'phone', 'contact'])) return 'phone';
+    if (/grade|\bmix\b|\bproduct/.test(s) || near(s, ['grade'])) return 'grade';
+    if (/rate|balanc|dispatch|supplied|delivered|achiev|actual|slump|cube|\bcement|cumul|\btms?\b/.test(s)) return 'x';
+    if (/\bqty|quant|volume|\bvol\b|\bcum\b|cu\.? ?m|\bm3\b|cbm/.test(s) || near(s, ['quantity', 'volume'])) return 'qty';
+    if (/time|\bdate\b|\beta\b/.test(s)) return 'time';
+    if (/\bplant\b/.test(s)) return 'plant';
+    if (/pump|dump|\bmode\b|placing|placement|pour(ing)? (type|method)/.test(s)) return 'mode';
+    if (/struct|element|remark|\bsr\b|\bsl\b|s\.? ?no|sales|fse|engineer|incharge|person|\bso\b|technician|status/.test(s)) return 'x';
+    if (/cust|client|party|company|buyer|builder|contractor/.test(s) || near(s, ['customer', 'client'])) return 'cust';
+    if (/locat|\bsite|\barea\b|addres|\bplace\b|landmark/.test(s) || near(s, ['location', 'address'])) return 'loc';
+    if (/project/.test(s)) return 'proj'; if (/\bname\b/.test(s)) return 'name'; return '';
+  }
+  // grey picture, straightened
+  async function grey(file) {
+    const bmp = await createImageBitmap(file); if (bmp.width < 420) throw Error('small');
+    const k = Math.min(2400 / bmp.width, Math.sqrt(13e6 / (bmp.width * bmp.height))), W = Math.round(bmp.width * k), H = Math.round(bmp.height * k);
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high';
+    const put = a => { x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.translate(W / 2, H / 2); x.rotate(a); x.drawImage(bmp, -W / 2, -H / 2, W, H); x.setTransform(1, 0, 0, 1, 0, 0) };
+    const take = () => { const d = x.getImageData(0, 0, W, H).data, g = new Uint8Array(W * H); for (let i = 0, p = 0; i < g.length; i++, p += 4) g[i] = (d[p] * 77 + d[p + 1] * 151 + d[p + 2] * 28) >> 8; return g };
+    put(0); let g = take(); const s = Math.max(1, Math.round(W / 800)), pts = [];
+    for (let y = 2 * s; y < H - 2 * s; y += s) for (let i = s; i < W - s; i += 2 * s) { const p = y * W + i; if (g[p] + 22 < g[p - 2 * s * W] || g[p] + 22 < g[p + 2 * s * W]) pts.push(i, y) }
+    const score = a => { const b = new Int32Array(Math.ceil(H / s) + 200), t = Math.tan(a); for (let i = 0; i < pts.length; i += 2) b[Math.max(0, Math.min(b.length - 1, Math.round((pts[i + 1] + (pts[i] - W / 2) * t) / s) + 100))]++; let r = 0; for (const v of b) r += v * v; return r };
+    let best = 0, bs = score(0) * 1.03; for (let a = -5; a <= 5; a += .25) { const v = score(a * Math.PI / 180); if (v > bs) { bs = v; best = a } }
+    if (best) { for (let a = best - .2; a <= best + .21; a += .05) { const v = score(a * Math.PI / 180); if (v > bs) { bs = v; best = a } } put(best * Math.PI / 180); g = take() }
+    return { g, W, H };
+  }
+  // long thin lines along one axis, as { p, r: half width, s: [[from, to]] }
+  function lines(g, W, H, vert, minRun) {
+    const N = vert ? W : H, L = vert ? H : W, at = vert ? (n, l) => l * W + n : (n, l) => n * W + l, st = vert ? 1 : W, hit = [];
+    for (let n = 2; n < N - 2; n++) {
+      let a = -1, e = -1, ok = []; const o1 = Math.min(4, n, N - 1 - n), o2 = Math.min(9, n, N - 1 - n);
+      for (let l = 0; l < L; l++) { const p = at(n, l), v = g[p] + 13; if ((v < g[p - o1 * st] && v < g[p + o1 * st]) || (v < g[p - o2 * st] && v < g[p + o2 * st]) || (g[p] > g[p - o2 * st] + 28 && g[p] > g[p + o2 * st] + 28 && g[p - o2 * st] < 125 && g[p + o2 * st] < 125) || (Math.abs(g[p - o1 * st] - g[p + o1 * st]) > 17 && Math.abs(g[p - o1 * st] - g[p - o2 * st]) < 6 && Math.abs(g[p + o1 * st] - g[p + o2 * st]) < 6)) { if (a < 0 || l - e > 5) { if (a >= 0 && e - a >= minRun * .5) ok.push([a, e]); a = l } e = l } }
+      if (a >= 0 && e - a >= minRun * .5) ok.push([a, e]); if (ok.length) hit.push([n, ok]);
+    }
+    const out = []; let c = null; const end = () => { if (!c) return; c.all.sort((a, b) => a[0] - b[0]); const s = []; for (const q of c.all) { const z = s[s.length - 1]; if (z && q[0] - z[1] < 16) z[1] = Math.max(z[1], q[1]); else s.push([...q]) } const k = s.filter(q => q[1] - q[0] >= minRun); if (k.length) out.push({ p: (c.a + c.b) / 2, r: (c.b - c.a) / 2 + 1, s: k, len: k.reduce((t, q) => t + q[1] - q[0], 0) }) };
+    for (const [n, ok] of hit) { if (!c || n - c.b > 4) { end(); c = { a: n, b: n, all: [] } } c.b = n; c.all.push(...ok) } end(); return out;
+  }
+  // one cell on white, dark text, whatever the fill colour
+  function cellTo(im, q, x0, y0, x1, y1, dx, dy) {
+    x0 = Math.max(0, Math.round(x0)); y0 = Math.max(0, Math.round(y0)); x1 = Math.min(im.W, Math.round(x1)); y1 = Math.min(im.H, Math.round(y1)); const w = x1 - x0, h = y1 - y0; if (w < 6 || h < 8) return false;
+    const hs = new Uint32Array(256); for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) hs[im.g[y * im.W + x]]++;
+    let bg = 0, bv = 0; for (let i = 0; i < 256; i++) { let t = 0; for (let j = -6; j <= 6; j++) t += hs[i + j] || 0; if (t > bv) { bv = t; bg = i } }
+    const inv = bg < 125, cut = w * h * .004; let lo = inv ? 255 : 0, t = 0; if (inv) while (lo > 0 && (t += hs[lo]) < cut) lo--; else while (lo < 255 && (t += hs[lo]) < cut) lo++;
+    const span = Math.abs(bg - lo); if (span < 34) return false;
+    const o = q.createImageData(w, h); for (let y = 0, p = 0; y < h; y++) for (let x = 0; x < w; x++, p += 4) { const v = im.g[(y + y0) * im.W + x + x0], z = Math.max(0, Math.min(255, 255 - 255 * (inv ? v - bg : bg - v) / span)); o.data[p] = o.data[p + 1] = o.data[p + 2] = z; o.data[p + 3] = 255 }
+    q.putImageData(o, dx, dy); return true;
+  }
+  const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); const q = c.getContext('2d', { willReadFrequently: true }); q.fillStyle = '#fff'; q.fillRect(0, 0, c.width, c.height); return [c, q] };
+  const wordsIn = (ws, y0, y1) => { const ln = []; ws.filter(w => { const m = (w.y0 + w.y1) / 2; return m >= y0 && m < y1 }).sort((a, b) => a.y0 + a.y1 - b.y0 - b.y1).forEach(w => { const m = (w.y0 + w.y1) / 2, l = ln.find(l => Math.abs(l.m - m) < Math.max(10, (w.y1 - w.y0) * .5)); l ? l.w.push(w) : ln.push({ m, w: [w] }) }); return ln.map(l => l.w.sort((a, b) => a.x0 - b.x0).map(w => w.t).join(' ')).join(' ') };
+  const fixM = t => /^\W{0,2}M[^\w\s.\/]?\d/.test(t) || /^\W{0,2}M[\u00e8-\u00eb&\u00a2]/.test(t) ? t.replace(/M[\u00e8-\u00eb&\u00a2](?=\d\d)/, 'M').replace(/M[\u00e8-\u00eb&\u00a2](?=\d)/, 'M6') : t;
+  const flatW = (data, dx = 0) => data.words.filter(w => /[A-Za-z0-9\/&]/.test(w.text) && (w.confidence > 12 || w.text.length > 2)).map(w => ({ t: fixM(w.text.trim()), x0: w.bbox.x0 + dx, x1: w.bbox.x1 + dx, y0: w.bbox.y0, y1: w.bbox.y1 }));
+
+  async function readGrid(im, V, HL, w, step) {
+    const { W, H } = im, xs = V.map(l => l.p), x0 = xs[0], x1 = xs[xs.length - 1], cols = [];
+    const top = Math.min(...V.map(l => l.s[0][0])), bot = Math.max(...V.map(l => l.s[l.s.length - 1][1]));
+    for (let i = 0; i + 1 < V.length; i++) if (V[i + 1].p - V[i].p > 22) cols.push({ a: V[i].p + V[i].r + 2, b: V[i + 1].p - V[i + 1].r - 2 });
+    for (const c of cols) { const m = (c.a + c.b) / 2; c.h = HL.filter(l => l.p > top - 14 && l.p < bot + 14 && l.s.some(s => s[0] <= m && s[1] >= m)); const e = c.h.map(l => l.p); if (!e.length || e[0] > top + 30) c.h.unshift({ p: top, r: 2 }); if (!e.length || e[e.length - 1] < bot - 30) c.h.push({ p: bot, r: 2 }) }
+    // base rows: lines crossing at least two columns
+    const ys = [...new Set(cols.flatMap(c => c.h))].filter(l => cols.filter(c => c.h.includes(l)).length > 1 || l.r === 2).map(l => l.p).sort((a, b) => a - b).filter((p, i, a) => !i || p - a[i - 1] > 16), base = ys.slice(1).map((p, i) => [ys[i], p]);
+    await w.setParameters({ tessedit_pageseg_mode: '6', tessedit_char_whitelist: '', preserve_interword_spaces: '1' });
+    for (let i = 0; i < cols.length; i++) {
+      const c = cols[i], [k, q] = canvas(c.b - c.a + 60, bot - top + 60); let any = false; c.cells = [];
+      for (let j = 0; j + 1 < c.h.length; j++) { const a = c.h[j].p + c.h[j].r + 2, b = c.h[j + 1].p - c.h[j + 1].r - 2; if (b - a < 10) continue; const f = cellTo(im, q, c.a, a, c.b, b, 30, Math.round(a - top + 30)); any = any || f; c.cells.push({ a, b, f, id: j }) }
+      const ws = any ? flatW((await w.recognize(k)).data) : []; for (const z of c.cells) z.t = z.f ? wordsIn(ws, z.a - top + 30, z.b - top + 30) : ''; step((i + 1) / (cols.length + 2));
+    }
+    const grid = base.map(([a, b]) => ({ y0: a, y1: b, c: cols.map((c, i) => { const m = (a + b) / 2, z = c.cells.find(z => z.a <= m && z.b >= m); return z ? { t: z.t, id: i + ':' + z.id, box: [c.a, z.a, c.b, z.b], f: z.f } : { t: '', id: i + ':x' + a, f: false } }) }));
+    return { grid, title: async y => { const [k, q] = canvas(W, y + 20); let on = false; const e = HL.filter(l => l.p < y - 12 && l.len > (x1 - x0) * .6).map(l => l.p).reduce((a, p) => (p - a[a.length - 1] > 22 && a.push(p), a), [0]); e.push(y); for (let i = 0; i + 1 < e.length; i++) on = cellTo(im, q, Math.max(0, x0 + 6), e[i] + 5, Math.min(W, x1 - 6), e[i + 1] - 5, Math.max(0, Math.round(x0 + 6)), Math.round(e[i] + 5)) || on; return on && y > 24 ? (await w.recognize(k)).data.text : '' } };
+  }
+
+  // no column lines: columns from the gaps between words, rows from the grade or quantity entries
+  async function readOpen(im, V, HL, w, step) {
+    const { W, H } = im, [k, q] = canvas(W, H), B = 64, bl = [];
+    for (let y = 0; y < H; y += B) { const row = []; for (let x = 0; x < W; x += B) { const hs = new Uint32Array(32); for (let j = y; j < Math.min(H, y + B); j++) for (let i = x; i < Math.min(W, x + B); i++) hs[im.g[j * W + i] >> 3]++; let m = 0; hs.forEach((v, i) => { if (v > hs[m]) m = i }); row.push(m * 8 + 4) } bl.push(row) }
+    const o = q.createImageData(W, H); for (let y = 0, p = 0; y < H; y++) for (let x = 0; x < W; x++, p += 4) { const b = bl[Math.floor(y / B)][Math.floor(x / B)], v = im.g[y * W + x], z = b < 125 ? 255 - (v - b) * 255 / Math.max(60, 235 - b) : 255 - (b - v) * 255 / Math.max(60, b - 20); o.data[p] = o.data[p + 1] = o.data[p + 2] = Math.max(0, Math.min(255, z)); o.data[p + 3] = 255 } q.putImageData(o, 0, 0);
+    q.fillStyle = '#fff'; const bd = HL.filter(l => l.len > W * .4); for (let i = 0; i + 1 < bd.length; i++) { const a = bd[i].p + bd[i].r + 2, b = bd[i + 1].p - bd[i + 1].r - 2, l = Math.max(bd[i].s[0][0], bd[i + 1].s[0][0]) + 4, e = Math.min(bd[i].s[bd[i].s.length - 1][1], bd[i + 1].s[bd[i + 1].s.length - 1][1]) - 4; if (b - a > 16 && b - a < H * .2) { q.fillRect(l - 6, a - 4, e - l + 12, b - a + 8); cellTo(im, q, l, a, e, b, l, Math.round(a)) } }
+    for (const l of V) for (const s of l.s) q.fillRect(l.p - l.r - 2, s[0], 2 * l.r + 4, s[1] - s[0]); for (const l of HL) for (const s of l.s) q.fillRect(s[0], l.p - l.r - 2, s[1] - s[0], 2 * l.r + 4);
+    await w.setParameters({ tessedit_pageseg_mode: '6', tessedit_char_whitelist: '', preserve_interword_spaces: '1' }); step(.15);
+    const ws = flatW((await w.recognize(k)).data); step(.6); if (ws.length < 6) throw Error('format');
+    const th = ws.map(v => v.y1 - v.y0).sort((a, b) => a - b)[ws.length >> 1];
+    // heading line: joins words that stand close together, then counts the column names
+    let head = null; for (const v of ws) { const ln = ws.filter(u => Math.abs(u.y0 + u.y1 - v.y0 - v.y1) < th * 1.4).sort((a, b) => a.x0 - b.x0), g = []; for (const u of ln) { const z = g[g.length - 1]; if (z && u.x0 - z.x1 < th * .9) { z.x1 = Math.max(z.x1, u.x1); z.t += ' ' + u.t } else g.push({ ...u }) } const r = g.map(z => ({ ...z, r: role(z.t) })), k = new Set(r.map(z => z.r).filter(z => z && z !== 'x')); if ((k.has('grade') || k.has('qty')) && k.size > 2 && (!head || k.size > head.n)) head = { n: k.size, y0: Math.min(...ln.map(u => u.y0)), y1: Math.max(...ln.map(u => u.y1)), g: r } }
+    const from = head ? head.y1 + 2 : 0, gw = ws.filter(v => v.y0 > from && GR.test(v.t) && /\d/.test(v.t)); if (!gw.length) throw Error('format');
+    const yEnd = Math.max(...gw.map(v => v.y1)) + th * 1.6, body = ws.filter(v => v.y0 >= from && v.y1 <= yEnd && v.y1 > Math.min(...gw.map(v => v.y0)) - th * 3);
+    const iv = body.map(v => [v.x0, v.x1]).sort((a, b) => a[0] - b[0]), un = []; for (const v of iv) { const z = un[un.length - 1]; if (z && v[0] - z[1] < th * .8) z[1] = Math.max(z[1], v[1]); else un.push([...v]) }
+    let cut = [0]; for (let i = 1; i < un.length; i++) cut.push((un[i - 1][1] + un[i][0]) / 2); cut.push(W);
+    if (V.length > 1) V.forEach(l => { if (!cut.some(c => Math.abs(c - l.p) < th)) cut.push(l.p) });
+    // two headings over one block of text: cut where the fewest words cross
+    if (head) { const g = head.g.filter(z => z.r); for (let i = 1; i < g.length; i++) { const a = (g[i - 1].x0 + g[i - 1].x1) / 2, b = (g[i].x0 + g[i].x1) / 2; if (cut.some(c => c > a && c < b)) continue; let bx = g[i].x0 - 6, bn = 1e9; for (let x = a; x < b; x += 4) { const c = body.filter(v => v.x0 < x && v.x1 > x).length + Math.abs(x - g[i].x0 + 6) / W; if (c < bn) { bn = c; bx = x } } if (new Set(body.filter(v => v.x0 >= bx && v.x0 < 2 * b - bx).map(v => Math.round(v.y0 / th / 1.5))).size >= gw.length * .5) cut.push(bx) } }
+    cut = cut.sort((a, b) => a - b); const cols = cut.slice(1).map((b, i) => [cut[i], b]), inC = (v, c) => { const m = (v.x0 + v.x1) / 2; return m >= c[0] && m < c[1] };
+    const gc = cols.map((c, i) => [gw.filter(v => inC(v, c)).length, i]).sort((a, b) => b[0] - a[0])[0][1], an = []; gw.filter(v => inC(v, cols[gc])).sort((a, b) => a.y0 - b.y0).forEach(v => { const m = (v.y0 + v.y1) / 2; if (!an.length || m - an[an.length - 1] > th * 1.1) an.push(m) });
+    const edge = [head ? from - 1 : an[0] - th * 1.6]; for (let i = 1; i < an.length; i++) { const l = HL.filter(l => l.len > W * .3 && l.p > an[i - 1] && l.p < an[i]); if (l.length === 1) { edge.push(l[0].p); continue } const s = body.map(v => [v.y0, v.y1]).filter(v => v[1] > an[i - 1] && v[0] < an[i]).sort((a, b) => a[0] - b[0]); let e = an[i - 1], bg = -1, at = (an[i - 1] + an[i]) / 2; for (const v of s) { if (v[0] - e > bg && e > an[i - 1]) { bg = v[0] - e; at = (v[0] + e) / 2 } e = Math.max(e, v[1]) } edge.push(at) } edge.push(yEnd);
+    const cell = (a, b) => cols.map((c, i) => ({ t: wordsIn(ws.filter(v => inC(v, c)), a, b), id: i + ':' + a, box: [c[0] + 2, a, c[1] - 2, b], f: true }));
+    const grid = an.map((_, i) => ({ y0: edge[i], y1: edge[i + 1], c: cell(edge[i], edge[i + 1]) })); if (head) grid.unshift({ y0: head.y0, y1: head.y1, head: 1, c: cols.map((c, i) => ({ t: head.g.filter(z => inC(z, c)).map(z => z.t).join(' '), id: 'h' + i })) });
+    const tail = ws.filter(v => v.y0 > yEnd - th * 1.2), tl = tail.find(v => /total/i.test(v.t)); if (tl) grid.push({ y0: tl.y0 - 8, y1: tl.y1 + 8, c: cell(tl.y0 - 8, tl.y1 + 8) });
+    return { grid, title: async y => wordsIn(ws, 0, head ? head.y0 - 2 : Math.max(0, an[0] - th * 2)) };
+  }
+  const numOf = t => { const s = t.replace(/m\s?[3³]|cu\.? ?m\w*|cbm/gi, ' ').replace(/(?<=[\d\s.,]|^)[Oo](?=[\d\s.,]|$)/g, '0').replace(/(?<=\d|^)[Il|](?=\d|$)/g, '1').replace(/(\d)\s*,\s*(?=\d{3}\b)/g, '$1'), a = s.match(/\d+(\.\d+)?/g); if (!a) return ''; return /^\W*\d+(\.\d+)?(\s*\+\s*\d+(\.\d+)?)+\W*$/.test(s) ? String(a.reduce((p, v) => p + +v, 0)) : String(+a[0]) };
+  const phoneOf = t => { const d = t.replace(/[Oo]/g, '0').replace(/[^\d+\/,]/g, ''); const m = d.match(/(?:\+?91|0)?([6-9]\d{9})(?!\d)/); return m ? m[1] : '' };
+  const gradeFix = t => clean(t).replace(/\bM\s?-?\s?(?=[\dSO])([\dSO]{2,3})/g, (m, a) => 'M' + a.replace(/S/g, '5').replace(/O/g, '0')).replace(/\s*\/\s*/g, ' / ').replace(/^[^A-Za-z0-9]+/, '');
+  async function readAny(file, only) {
+    const step = v => prog(.02 + v * .95), im = await grey(file), { W, H } = im, m0 = Math.round(W * .05);
+    let V = lines(im.g, W, H, true, Math.round(W * .034)), HL = lines(im.g, W, H, false, m0);
+    const mx = Math.max(0, ...V.map(l => l.len)); V = V.filter(l => l.len > mx * .4); const hN = HL.filter(l => l.len > W * .25).length, isGrid = V.length > 3 && hN > 2;
+    if (only && !isGrid) return null;
+    const w = await worker(); let T = null;
+    if (isGrid) { const l = Math.min(...HL.filter(l => l.len > W * .25).flatMap(l => l.s.map(s => s[0]))), r = Math.max(...HL.filter(l => l.len > W * .25).flatMap(l => l.s.map(s => s[1]))), z = V.find(v => v.len === mx); if (V[0].p - l > 60) V.unshift({ ...z, p: l, r: 2 }); if (r - V[V.length - 1].p > 60) V.push({ ...z, p: r, r: 2 }); T = await readGrid(im, V, HL, w, step) } else T = await readOpen(im, V, HL, w, step);
+    window.__dbg = { V, HL, isGrid, T }; return settle(T, im, w, step);
+  }
+  async function settle({ grid, title }, im, w, step) {
+    // heading row = the one with most column names
+    let hi = -1, hn = 2, R = {}; grid.forEach((g, i) => { const r = g.c.map(c => role(c.t)), k = new Set(r.filter(z => z && z !== 'x')); if (k.size > hn && (k.has('grade') || k.has('qty') || k.has('cust'))) { hn = k.size; hi = i } });
+    const N = grid[0] ? grid[0].c.length : 0, H = hi < 0 ? Array(N).fill('') : grid[hi].c.map(c => role(c.t)); let rows = grid.slice(hi + 1).filter(g => !g.head);
+    const col = i => rows.map(r => r.c[i].t).filter(Boolean), fr = (i, f) => { const c = col(i); return c.length ? c.filter(f).length / c.length : 0 }, num = t => /^\W*\d{1,4}(\.\d+)?\W*(m3|m³|cum)?\W*$/i.test(t);
+    const want = (k, f, min) => { const h = H.map((r, i) => r === k ? i : -1).filter(i => i >= 0); let b = -1, bs = min; for (let i = 0; i < N; i++) { if (Object.values(R).includes(i)) continue; const hd = h.includes(i); if (!hd && H[i] && k !== 'phone') continue; const s = fr(i, f) + (hd ? 1 : 0) - (hd ? h.indexOf(i) * .05 : 0); if (s > bs) { bs = s; b = i } } if (b >= 0) R[k] = b };
+    want('phone', t => !!phoneOf(t), .3); if (R.phone >= 0 && !fr(R.phone, t => phoneOf(t))) delete R.phone;
+    want('grade', t => GR.test(t), .4); want('mode', t => MODE.test(t), .5);
+    const serial = i => { const c = col(i).map(numOf); return c.length > 2 && c.every((v, j) => !j || +v === +c[j - 1] + 1) }; want('qty', (t) => num(t), .6); if (H.indexOf('qty') < 0 && R.qty !== undefined) { const l = []; for (let i = 0; i < N; i++) if (!H[i] && fr(i, num) > .6 && !serial(i) && i !== R.phone) l.push(i); R.qty = l.find(i => i > R.grade) ?? l[0] }
+    for (const k of ['plant', 'cust', 'loc']) { const i = H.indexOf(k); if (i >= 0) R[k] = i } const pj = H.indexOf('proj'), nm = H.indexOf('name'); if (R.cust === undefined) { if (nm >= 0) R.cust = nm; else if (pj >= 0) R.cust = pj } if (R.loc === undefined && pj >= 0 && R.cust !== pj) R.loc = pj;
+    if (R.cust === undefined) { const l = []; for (let i = 0; i < N; i++) if (!H[i] && !Object.values(R).includes(i)) { const c = col(i); if (c.length) l.push([c.reduce((a, t) => a + t.replace(/[^a-z]/gi, '').length, 0) / c.length * (fr(i, t => /\d{1,2}[:.]\d\d|[ap]m$/i.test(t)) > .4 ? 0 : 1), i]) } l.sort((a, b) => b[0] - a[0]); const u = l.filter(z => z[0] > 3).slice(0, hi < 0 ? 2 : 1).sort((a, b) => a[1] - b[1]); if (u[0]) R.cust = u[0][1]; if (u[1] && R.loc === undefined) R.loc = u[1][1] }
+    if (R.grade === undefined || (R.cust === undefined && R.qty === undefined)) throw Error('format');
+    const g = (r, k) => R[k] === undefined ? { t: '', id: '' } : r.c[R[k]], out = { rows: [], total: null, orders: null, customers: null, any: true }, used = new Set(); let last = null;
+    await w.setParameters({ tessedit_pageseg_mode: '7', tessedit_char_whitelist: '0123456789.+' });
+    const reread = async (c, f) => { const [x0, y0, x1, y1] = c.box, [k, q] = canvas(x1 - x0 + 4, y1 - y0 + 4); if (!cellTo(im, q, x0, y0, x1, y1, 2, 2)) return ''; const [k2, q2] = canvas((x1 - x0) * f + 60, (y1 - y0) * f + 40); q2.imageSmoothingQuality = 'high'; q2.drawImage(k, 30, 20, (x1 - x0) * f, (y1 - y0) * f); return (await w.recognize(k2)).data.text };
+    const todo = rows.length; let dn = 0;
+    for (const r of rows) {
+      step(.8 + .2 * ++dn / todo); const gc = g(r, 'grade'), qc = g(r, 'qty'), cc = g(r, 'cust'), all = r.c.map(c => c.t).join(' '); if (role(gc.t) === 'grade' && !/\d/.test(gc.t)) continue;
+      const rd = async c => { if (!c.f || !c.box) return [c.t ? numOf(c.t) : '']; const a = numOf(c.t), b = numOf(await reread(c, 1.5)); if (a && a === b) return [a]; const d = numOf(await reread(c, 2.2)); const l = [a, b, d].filter(Boolean); return l.sort((x, y) => l.filter(z => z === y).length - l.filter(z => z === x).length).filter((v, i) => l.indexOf(v) === i) };
+      if (/\b(grand|sub)?\s*total\b/i.test(all)) { const v = await rd(qc); if (v[0]) out.total = +v[0]; continue }
+      const grade = gradeFix(gc.t); if (!GR.test(grade) && !numOf(qc.t)) continue; if (!grade && !clean(cc.t)) continue;
+      let gOk = true; if (gc.box && /\d/.test(grade)) { await w.setParameters({ tessedit_char_whitelist: 'M0123456789./ ' }); const a = (grade.match(/\d+(\.\d+)?/) || [''])[0], l = (await reread(gc, 1.6)).replace(/^[^1-9]+/, ''); await w.setParameters({ tessedit_char_whitelist: '0123456789.+' }); gOk = (!l || l.startsWith(a) || /[A-Z]{4}/i.test(grade)) && (+a % 5 === 0 || a === '7.5') }
+      const seen = used.has(qc.id); if (seen && used.has(gc.id)) continue; used.add(gc.id); const v = seen ? [''] : await rd(qc); used.add(qc.id);
+      let cust = clean(cc.t), site = clean(g(r, 'loc').t), phone = phoneOf(g(r, 'phone').t), ok = false; if (phone) { const p2 = phoneOf(await reread(g(r, 'phone'), 1.6)); ok = p2 === phone } else phone = phoneOf(cc.t) || phoneOf(g(r, 'loc').t);
+      if (phone && R.phone === undefined) { cust = clean(cust.replace(/\+?[\d][\d\s-]{8,}\d/, ' ')); site = clean(site.replace(/\+?[\d][\d\s-]{8,}\d/, ' ')) }
+      let same = false; if (!cust && last) { cust = last.cust; same = true; if (!site) site = last.site; if (!phone) { phone = last.phone; ok = last.phOk } }
+      const md = g(r, 'mode').t.match(MODE), mode = md ? (/pump/i.test(md[2]) && md[1] ? 'client pump' : /chute|direct/i.test(md[2]) ? 'dump' : md[2].toLowerCase()) : '';
+      out.rows.push(last = { time: '', cust, site, grade, gOk, mode, vol: v[0] || '', opts: v.filter(Boolean), sure: v.length === 1, phone, phOk: ok, plant: clean(g(r, 'plant').t), same });
+    }
+    await w.setParameters({ tessedit_pageseg_mode: '6', tessedit_char_whitelist: '' });
+    // where readings differ, take the ones that make the printed total
+    const amb = out.rows.filter(r => r.opts.length > 1).slice(0, 8), sum = () => out.rows.reduce((a, r) => a + (parseFloat(r.vol) || 0), 0);
+    if (out.total != null) for (let m = 0; m < 1 << amb.length; m++) { amb.forEach((r, i) => r.vol = r.opts[m >> i & 1]); if (Math.abs(sum() - out.total) < .05) break; if (m === (1 << amb.length) - 1) amb.forEach(r => r.vol = r.opts[0]) }
+    out.sum = Math.round(sum() * 10) / 10; out.rows.forEach(r => delete r.opts);
+    const tt = (await title(hi >= 0 ? grid[hi].y0 : rows[0] ? rows[0].y0 : 0)) || ''; out.title = tt.replace(/\s+/g, ' ').trim();
+    let d = out.title.match(/(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[\/.\-]\s*(20\d\d|\d\d)\b/), dd = d && +d[2] < 13 && +d[1] < 32 ? [d[1], +d[2], d[3]] : null; if (!dd && (d = out.title.match(/(\d{1,2})\s*(?:st|nd|rd|th)?[\s\-\/.,]*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[\s\-\/.,']*(20\d\d|\d\d)\b/i))) dd = [d[1], MON.indexOf(d[2].toLowerCase()) + 1, d[3]];
+    out.date = dd ? `${dd[2].length < 3 ? '20' + dd[2] : dd[2]}-${String(dd[1]).padStart(2, '0')}-${dd[0].padStart(2, '0')}` : '';
+    const ps = out.rows.map(r => r.plant).filter(Boolean), one = [...new Set(ps)].sort((a, b) => ps.filter(p => p === b).length - ps.filter(p => p === a).length)[0], tp = out.title.match(/([A-Za-z][A-Za-z ()-]{2,24}?)\s*(plant|schedule)/i); out.plant = one || (tp ? clean(tp[1]) : ''); out.cols = R; return out;
+  }
+  async function readKnown(file) {
+    const p = await prep(file), w = await worker();
     await w.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' });
     const { data } = await w.recognize(p.c);
     const out = parse(data.words, data.text, p.pink);
@@ -486,6 +663,13 @@ const t = ((await w.recognize(q)).data.text.replace(/\s/g, '').match(/\d+(\.\d+)
     const amb = out.rows.filter(r => r.opts.length > 1).slice(0, 8), sum = () => out.rows.reduce((a, r) => a + (parseFloat(r.vol) || 0), 0);
     if (out.total != null) for (let m = 0; m < 1 << amb.length; m++) { amb.forEach((r, i) => r.vol = r.opts[m >> i & 1]); if (Math.abs(sum() - out.total) < .05) break; if (m === (1 << amb.length) - 1) amb.forEach(r => r.vol = r.opts[0]) }
     out.sum = Math.round(sum() * 10) / 10; out.rows.forEach(r => delete r.opts); return out;
+  }
+  // ruled Excel tables first, then the usual plant picture, then any table without lines
+  window.readSchedule = async (file, onP) => {
+    prog = onP || prog; let e1 = null;
+    try { const r = await readAny(file, true); if (r && r.rows.length) return r } catch (e) { if (e.message === 'small') throw e; e1 = e }
+    if (!e1) try { const r = await readKnown(file); if (r.rows.length) return r } catch (e) { if (!/format|small/.test(e.message)) throw e }
+    const r = await readAny(file, false); if (!r.rows.length) throw Error('format'); return r;
   };
 })();
 
