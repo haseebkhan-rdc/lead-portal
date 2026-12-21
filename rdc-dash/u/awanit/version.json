@@ -1,13 +1,13 @@
 {
- "built": "21-Dec-2026 13:35",
+ "built": "21-Dec-2026 13:37",
  "iter": 200000,
  "label": "Awanit Kumar - Gujarat",
  "files": {
   "monthly": {
    "title": "FY 2026-27 Monthly Dashboard",
-   "hash": "e428730d8f27e2bc",
-   "updated": "16-Dec-2026 12:40",
-   "size": 83435
+   "hash": "f6ef5bcf4309e045",
+   "updated": "21-Dec-2026 13:36",
+   "size": 83623
   },
   "truck": {
    "title": "Truck Material Monitor",
