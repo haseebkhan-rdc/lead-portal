@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Construction Lead Portal — Pan-India</title>
+<meta name="theme-color" content="#0f2a44">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RDC Leads">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0d1117;color:#e2e8f0;min-height:100vh;font-size:13px}
@@ -189,12 +197,57 @@ tr.proj-row>td{background:#0d1a1f;padding:0!important;border-top:none}
   .proj-acts{width:100%}
   .map-btn{flex:1;justify-content:center;padding:9px}
 }
+
+/* ---- App install + tabs ---- */
+.hdr-top{display:flex;align-items:center;gap:12px}
+.hdr-logo{width:40px;height:40px;border-radius:9px;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.hdr-title{flex:1;min-width:0}
+.install-btn{display:none;background:#f6b23f;color:#1a1200;border:none;border-radius:8px;padding:7px 12px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.install-btn:hover{filter:brightness(1.08)}
+.tabs{display:flex;gap:6px;max-width:1500px;margin:12px auto 0;padding:0 22px}
+.tab{background:#161b22;color:#9aa4b2;border:1px solid #21262d;border-bottom:none;border-radius:10px 10px 0 0;padding:9px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.tab.active{background:#1c2733;color:#fff;box-shadow:inset 0 3px 0 #26a69a}
+.tab .cnt{display:inline-block;background:#f4b942;color:#1a1200;border-radius:999px;padding:0 7px;font-size:11px;margin-left:6px}
+.tab .cnt:empty{display:none}
+.view{display:none}.view.active{display:block}
+/* ---- Lead tracker ---- */
+.trk-btn{background:transparent;border:1px solid #30363d;color:#9aa4b2;border-radius:5px;padding:1px 7px;font-size:10px;font-weight:700;cursor:pointer}
+.trk-btn:hover{border-color:#26a69a;color:#4dd0c4}
+.trk-btn.on{background:rgba(38,166,154,.18);border-color:#26a69a;color:#4dd0c4}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin-bottom:12px}
+.kpi{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.kpi:hover,.kpi.sel{border-color:#26a69a}
+.kpi .k{font-size:10px;color:#8b949e;text-transform:uppercase;letter-spacing:.4px}
+.kpi .v{font-size:22px;font-weight:800;color:#fff;margin-top:2px}
+.kpi.due .v{color:#ff8a65}
+.trk-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:end}
+.trk-tools button{background:#0d1117;color:#4dd0c4;border:1px solid #26a69a;border-radius:6px;padding:7px 11px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.trk-tools button:hover{background:#1a2129}
+.st-sel{background:#0d1117;color:#e2e8f0;border:1px solid #30363d;border-radius:6px;padding:5px 6px;font:inherit;font-size:12px;max-width:150px}
+.st-new{border-color:#f4b942;color:#f4b942}.st-contacted{border-color:#64b5f6;color:#64b5f6}.st-visit{border-color:#ba68c8;color:#ce93d8}
+.st-quote{border-color:#4dd0c4;color:#4dd0c4}.st-nego{border-color:#ffb74d;color:#ffb74d}.st-won{border-color:#66bb6a;color:#81c784}.st-lost{border-color:#546e7a;color:#78909c}
+.trk-in{background:#0d1117;color:#e2e8f0;border:1px solid #30363d;border-radius:6px;padding:5px 7px;font:inherit;font-size:12px;width:100%;min-width:110px}
+.trk-in.due{border-color:#ff7043;color:#ffab91}
+.trk-sub{font-size:11px;color:#8b949e;margin-top:3px;white-space:normal}
+.trk-note{font-size:11px;color:#8b949e;margin:0 0 10px}
+@media (max-width:760px){
+  .tabs{padding:0 12px}.tab{flex:1;padding:11px 8px}
+  .hdr-logo{width:34px;height:34px}
+  .install-btn{padding:9px 12px;font-size:13px}
+  .kpis{grid-template-columns:repeat(3,1fr);gap:6px}.kpi{padding:7px 9px}.kpi .k{font-size:9px}.kpi .v{font-size:18px}
+  table.trk tbody td{align-items:center}
+  .trk-in,.st-sel{max-width:60%;width:60%;font-size:14px;padding:8px}
+}
 </style>
 </head>
 <body>
 
 <div class="hdr">
-  <h1>Construction Lead Portal — Pan-India</h1>
+  <div class="hdr-top">
+    <img class="hdr-logo" src="icons/icon-192.png" alt="RDC">
+    <div class="hdr-title"><h1>Construction Lead Portal — Pan-India</h1></div>
+    <button type="button" class="install-btn" id="installBtn">&#128242; Install App</button>
+  </div>
   <div class="sub">Search by state, city, or company/project name to find ongoing construction projects for concrete-supply outreach.</div>
   <div class="note" id="topNote">Live hosted version — loads fast on mobile by fetching each state's data only when you pick it. Company-name search works instantly across all of India; project/address search needs a state selected first. Click a company name to open its official website, or search for it if not yet verified.</div>
   <div class="upd-bar">
@@ -203,7 +256,12 @@ tr.proj-row>td{background:#0d1a1f;padding:0!important;border-top:none}
   </div>
 </div>
 
-<div class="main">
+<div class="tabs">
+  <button type="button" class="tab active" data-view="viewSearch">&#128269; Lead Search</button>
+  <button type="button" class="tab" data-view="viewTracker">&#128203; New Lead Tracker<span class="cnt" id="trkTabCnt"></span></button>
+</div>
+
+<div class="main view active" id="viewSearch">
 
   <div class="filterbar">
     <div class="fgroup">
@@ -249,6 +307,45 @@ tr.proj-row>td{background:#0d1a1f;padding:0!important;border-top:none}
     <div class="empty">Loading...</div>
   </div>
 
+</div>
+
+<div class="main view" id="viewTracker">
+  <div class="kpis" id="trkKpis"></div>
+  <div class="filterbar">
+    <div class="fgroup">
+      <label>Show</label>
+      <select id="trkPeriod">
+        <option value="7">New leads &mdash; last 7 days</option>
+        <option value="30" selected>New leads &mdash; last 30 days</option>
+        <option value="120">New leads &mdash; last 120 days</option>
+        <option value="tracked">Only leads I am working on</option>
+      </select>
+    </div>
+    <div class="fgroup">
+      <label>Status</label>
+      <select id="trkStatus"><option value="">All statuses</option></select>
+    </div>
+    <div class="fgroup">
+      <label>State</label>
+      <select id="trkState"><option value="">All states</option></select>
+    </div>
+    <div class="fgroup grow">
+      <label>Search</label>
+      <input type="text" id="trkSearch" placeholder="Company, city, owner or notes...">
+    </div>
+    <div class="fgroup">
+      <label>Tools</label>
+      <div class="trk-tools">
+        <button type="button" id="trkExport">Export Excel</button>
+        <button type="button" id="trkBackup" title="Save your tracking to a file">Backup</button>
+        <button type="button" id="trkRestore" title="Load tracking from a backup file">Restore</button>
+        <input type="file" id="trkFile" accept=".json,application/json" style="display:none">
+      </div>
+    </div>
+    <div class="rowcount"><span><b id="trkCount">0</b> leads shown</span></div>
+  </div>
+  <p class="trk-note">Every new lead added by the weekly update appears here automatically with status <b>New</b>. Update the status, follow-up date, owner and notes as you work on it &mdash; changes save on this device straight away. Use <b>＋ Track</b> in Lead Search to add any other company. Use Backup / Restore to move your tracking to another phone or laptop.</p>
+  <div id="trkArea"><div class="empty">Loading...</div></div>
 </div>
 
 <div class="upd-toast" id="updToast"></div>
@@ -419,6 +516,7 @@ function renderMore() {
     const badges = [
       sources.includes('RDC-Customer') ? '<span class="badge customer-badge" title="Already an RDC customer">✓ CUSTOMER</span>' : '',
       isNew(r.company_key) ? `<span class="badge new-badge" title="Added ${esc(fmtDay(META.added[r.company_key]))}">🆕 NEW</span>` : '',
+      trkButton(r.company_key),
     ].join('');
     if (isNew(r.company_key)) tr.classList.add('is-new');
     tr.innerHTML = `
@@ -1094,9 +1192,9 @@ function mapQuery(p) {
 }
 function mapUrl(p) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQuery(p)); }
 function dirUrl(p) { return 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + encodeURIComponent(mapQuery(p)); }
-async function companyProjects(ck, states) {
-  const st = selState.value;
-  const city = selCity.value, area = selArea ? selArea.value : '';
+async function companyProjects(ck, states, all) {
+  const st = all ? '' : selState.value;
+  const city = all ? '' : selCity.value, area = all || !selArea ? '' : selArea.value;
   const list = [];
   for (const state of (st ? [st] : states)) {
     if (!state) continue;
@@ -1120,9 +1218,11 @@ async function toggleProjects(btn) {
   const states = (info && info[CIDX.states]) || [];
   const row = document.createElement('tr');
   row.className = 'proj-row';
-  row.innerHTML = `<td colspan="7"><div class="proj-list"><div class="proj-head">Loading projects…</div></div></td>`;
+  const inTracker = !!btn.closest('#viewTracker');
+  row.innerHTML = `<td colspan="${tr.children.length}"><div class="proj-list"><div class="proj-head">Loading projects…</div></div></td>`;
   tr.after(row); btn.classList.add('open');
-  const list = await companyProjects(ck, states);
+  let list = await companyProjects(ck, states, inTracker);
+  if (inTracker) list = list.reverse(); // newest additions are at the end of each state file
   const MAX = 60;
   const box = row.querySelector('.proj-list');
   if (!list.length) { box.innerHTML = '<div class="proj-head">No project details found for the current filter.</div>'; return; }
@@ -1232,6 +1332,223 @@ async function refreshData() {
 }
 document.getElementById('refreshBtn').addEventListener('click', refreshData);
 
+/* ---- New Lead Tracker ----
+   Every company the weekly update added (META.added) shows up here with status
+   "New"; the user can also track any company from Lead Search. Tracking
+   (status, follow-up, owner, notes) is kept in this browser's localStorage. */
+function escA(s) { return esc(s).replace(/"/g, '&quot;'); }
+const TRK_KEY = 'rdc_lp_tracker_v1';
+const TRK_STATUS = [
+  ['new', 'New'], ['contacted', 'Contacted'], ['visit', 'Meeting / Site visit'],
+  ['quote', 'Quotation sent'], ['nego', 'Negotiation'], ['won', 'Won (order)'], ['lost', 'Lost / Not relevant'],
+];
+const TRK_LABEL = Object.fromEntries(TRK_STATUS);
+let TRK = {};
+let trkKpiFilter = '';
+try { TRK = JSON.parse(localStorage.getItem(TRK_KEY) || '{}') || {}; } catch (e) { TRK = {}; }
+function trkSave() { try { localStorage.setItem(TRK_KEY, JSON.stringify(TRK)); } catch (e) { updToast('Could not save on this device (storage blocked)'); } }
+function trkToday() { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
+function trkGet(ck) { return TRK[ck] || { s: 'new' }; }
+function trkSet(ck, patch) {
+  const cur = Object.assign({ s: 'new' }, TRK[ck] || {});
+  if (patch.s && patch.s !== cur.s) (cur.h = cur.h || []).push({ d: trkToday(), s: patch.s });
+  Object.assign(cur, patch, { u: new Date().toISOString() });
+  TRK[ck] = cur; trkSave(); trkUpdateTabCount();
+}
+function trkButton(ck) {
+  const on = !!TRK[ck];
+  return `<button type="button" class="trk-btn${on ? ' on' : ''}" data-trk="${esc(ck)}" title="${on ? 'In your Lead Tracker' : 'Add to Lead Tracker'}">${on ? '✓ Tracking' : '＋ Track'}</button>`;
+}
+function trkDaysAgo(n) { return new Date(Date.now() - n * 864e5).toISOString().slice(0, 10); }
+function trkKeys() {
+  const period = document.getElementById('trkPeriod').value;
+  const keys = new Set(Object.keys(TRK));
+  if (period !== 'tracked') {
+    const since = trkDaysAgo(+period);
+    for (const [ck, d] of Object.entries(META.added || {})) if (d >= since) keys.add(ck);
+    // tracked companies stay visible whatever the period
+  }
+  return [...keys];
+}
+function trkRows() {
+  return trkKeys().map(ck => {
+    const info = COMPANY_INDEX[ck];
+    const t = trkGet(ck);
+    return {
+      ck, t, added: (META.added || {})[ck] || '',
+      name: info ? info[CIDX.name] : ck,
+      phone: info ? info[CIDX.phone] : '', email: info ? info[CIDX.email] : '', website: info ? info[CIDX.website] : '',
+      projects: info ? info[CIDX.project_count] : 0,
+      cities: info ? (info[CIDX.cities] || []) : [], states: info ? (info[CIDX.states] || []) : [],
+    };
+  });
+}
+function trkIsDue(t) { return t.f && t.f <= trkToday() && t.s !== 'won' && t.s !== 'lost'; }
+function trkUpdateTabCount() {
+  const since = trkDaysAgo(30);
+  const n = Object.entries(META.added || {}).filter(([ck, d]) => d >= since && trkGet(ck).s === 'new').length;
+  const due = Object.values(TRK).filter(trkIsDue).length;
+  const el = document.getElementById('trkTabCnt');
+  if (el) { el.textContent = (n || due) ? String(n + due) : ''; el.title = `${n} untouched new leads (30 days), ${due} follow-ups due`; }
+}
+function trkFillStates() {
+  const sel = document.getElementById('trkState');
+  sel.innerHTML = '<option value="">All states</option>' + STATE_LIST.filter(s => s !== 'Unknown').map(s => `<option>${esc(s)}</option>`).join('');
+  const st = document.getElementById('trkStatus');
+  st.innerHTML = '<option value="">All statuses</option><option value="due">⏰ Follow-up due</option>' + TRK_STATUS.map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('');
+}
+function trkFiltered(all) {
+  const state = document.getElementById('trkState').value;
+  const status = document.getElementById('trkStatus').value || trkKpiFilter;
+  const q = document.getElementById('trkSearch').value.trim().toLowerCase();
+  return all.filter(r => {
+    if (state && !r.states.includes(state)) return false;
+    if (status === 'due' ? !trkIsDue(r.t) : status && r.t.s !== status) return false;
+    if (q && !(r.name + ' ' + r.cities.join(' ') + ' ' + r.states.join(' ') + ' ' + (r.t.o || '') + ' ' + (r.t.n || '')).toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a, b) => (trkIsDue(b.t) - trkIsDue(a.t)) || (b.added || '').localeCompare(a.added || '') || a.name.localeCompare(b.name));
+}
+function trkRenderKpis(all) {
+  const c = { all: all.length, due: all.filter(r => trkIsDue(r.t)).length };
+  TRK_STATUS.forEach(([k]) => { c[k] = all.filter(r => r.t.s === k).length; });
+  const tile = (key, label, v, cls) => `<button type="button" class="kpi${cls ? ' ' + cls : ''}${trkKpiFilter === key ? ' sel' : ''}" data-kpi="${key}"><div class="k">${label}</div><div class="v">${v}</div></button>`;
+  document.getElementById('trkKpis').innerHTML =
+    tile('', 'All leads', c.all) + tile('due', '⏰ Follow-up due', c.due, 'due') +
+    TRK_STATUS.map(([k, l]) => tile(k, l, c[k])).join('');
+}
+async function renderTracker() {
+  const area = document.getElementById('trkArea');
+  await metaReadyPromise; await indexReadyPromise;
+  const all = trkRows();
+  trkRenderKpis(all);
+  const rows = trkFiltered(all);
+  document.getElementById('trkCount').textContent = rows.length.toLocaleString();
+  if (!rows.length) { area.innerHTML = '<div class="empty">No leads match these filters.</div>'; return; }
+  const opts = s => TRK_STATUS.map(([k, l]) => `<option value="${k}"${k === s ? ' selected' : ''}>${esc(l)}</option>`).join('');
+  area.innerHTML = `<div class="tblwrap"><table class="main trk"><thead><tr>
+      <th>Added</th><th class="col-company">Company / Promoter</th><th>Projects</th><th>Contact</th>
+      <th>Status</th><th>Next follow-up</th><th>Owner</th><th>Notes</th></tr></thead><tbody>` +
+    rows.slice(0, 500).map(r => {
+      const t = r.t, due = trkIsDue(t);
+      const contact = [r.phone ? esc(r.phone) + phoneActions(r.phone) : '', r.email ? esc(r.email) : ''].filter(Boolean).join('<br>') || '<span class="no-contact">not published</span>';
+      const loc = r.cities.slice(0, 3).join(', ') + (r.states.length ? ' · ' + r.states.join(', ') : '');
+      return `<tr data-ck="${esc(r.ck)}"${r.added && t.s === 'new' ? ' class="is-new"' : ''}>
+        <td class="mono" data-label="Added">${r.added ? esc(fmtDay(r.added)) : 'Tracked'}</td>
+        <td class="cell-company" data-label="Company"><span class="company-cell-name" title="${escA(r.name)}">${companyLink({ company_name: r.name, company_website: r.website })}</span><div class="trk-sub">${esc(loc)}</div></td>
+        <td class="mono" data-label="Projects"><button type="button" class="proj-btn" data-ck="${esc(r.ck)}" title="Show projects with Google Maps location">📍 ${r.projects} ▾</button></td>
+        <td class="mono" data-label="Contact">${contact}</td>
+        <td data-label="Status"><select class="st-sel st-${t.s}" data-f="s">${opts(t.s)}</select></td>
+        <td data-label="Follow-up"><input type="date" class="trk-in${due ? ' due' : ''}" data-f="f" value="${escA(t.f || '')}"></td>
+        <td data-label="Owner"><input type="text" class="trk-in" data-f="o" placeholder="Who is on it" value="${escA(t.o || '')}"></td>
+        <td data-label="Notes"><input type="text" class="trk-in" data-f="n" placeholder="Last call / next step" value="${escA(t.n || '')}" title="${escA(t.n || '')}"></td>
+      </tr>`;
+    }).join('') + '</tbody></table></div>' +
+    (rows.length > 500 ? `<div class="trk-note" style="margin-top:8px">Showing first 500 of ${rows.length} — narrow with the filters.</div>` : '');
+}
+document.getElementById('trkArea').addEventListener('change', e => {
+  const el = e.target.closest('[data-f]'); if (!el) return;
+  const ck = el.closest('tr').dataset.ck;
+  trkSet(ck, { [el.dataset.f]: el.value.trim() });
+  if (el.dataset.f === 's') { el.className = 'st-sel st-' + el.value; el.closest('tr').classList.toggle('is-new', el.value === 'new' && !!(META.added || {})[ck]); }
+  if (el.dataset.f === 'f') el.classList.toggle('due', trkIsDue(trkGet(ck)));
+  trkRenderKpis(trkRows());
+  updToast('Saved');
+});
+document.getElementById('trkKpis').addEventListener('click', e => {
+  const k = e.target.closest('[data-kpi]'); if (!k) return;
+  trkKpiFilter = trkKpiFilter === k.dataset.kpi ? '' : k.dataset.kpi;
+  document.getElementById('trkStatus').value = '';
+  renderTracker();
+});
+['trkPeriod', 'trkStatus', 'trkState'].forEach(id => document.getElementById(id).addEventListener('change', () => { if (id === 'trkStatus') trkKpiFilter = ''; renderTracker(); }));
+let trkTimer;
+document.getElementById('trkSearch').addEventListener('input', () => { clearTimeout(trkTimer); trkTimer = setTimeout(renderTracker, 250); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.trk-btn'); if (!b) return;
+  const ck = b.dataset.trk;
+  if (TRK[ck]) { updToast('Already in your Lead Tracker — open the New Lead Tracker tab to update it'); return; }
+  trkSet(ck, { s: 'new', m: 1 });
+  b.outerHTML = trkButton(ck);
+  updToast('Added to your Lead Tracker');
+});
+document.getElementById('trkExport').addEventListener('click', async () => {
+  if (typeof ExcelJS === 'undefined') { updToast('Excel export needs an internet connection'); return; }
+  const rows = trkFiltered(trkRows());
+  const wb = new ExcelJS.Workbook(); const ws = wb.addWorksheet('Lead Tracker');
+  ws.columns = [
+    { header: 'Added', key: 'a', width: 13 }, { header: 'Company', key: 'c', width: 40 }, { header: 'States', key: 'st', width: 18 },
+    { header: 'Cities', key: 'ci', width: 28 }, { header: 'Projects', key: 'p', width: 9 }, { header: 'Phone', key: 'ph', width: 16 },
+    { header: 'Email', key: 'em', width: 28 }, { header: 'Status', key: 's', width: 20 }, { header: 'Next follow-up', key: 'f', width: 14 },
+    { header: 'Owner', key: 'o', width: 16 }, { header: 'Notes', key: 'n', width: 45 }, { header: 'Last updated', key: 'u', width: 14 },
+  ];
+  rows.forEach(r => ws.addRow({ a: r.added, c: r.name, st: r.states.join(', '), ci: r.cities.join(', '), p: r.projects, ph: r.phone, em: r.email,
+    s: TRK_LABEL[r.t.s] || r.t.s, f: r.t.f || '', o: r.t.o || '', n: r.t.n || '', u: r.t.u ? r.t.u.slice(0, 10) : '' }));
+  ws.getRow(1).font = { bold: true, color: { argb: 'FFFFFFFF' } };
+  ws.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F2A44' } };
+  ws.views = [{ state: 'frozen', ySplit: 1 }];
+  ws.autoFilter = { from: 'A1', to: 'L1' };
+  const buf = await wb.xlsx.writeBuffer();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  a.download = `RDC Lead Tracker ${trkToday()}.xlsx`; a.click();
+});
+document.getElementById('trkBackup').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'rdc-lead-tracker', v: 1, saved: new Date().toISOString(), data: TRK }, null, 1)], { type: 'application/json' }));
+  a.download = `RDC Lead Tracker backup ${trkToday()}.json`; a.click();
+});
+document.getElementById('trkRestore').addEventListener('click', () => document.getElementById('trkFile').click());
+document.getElementById('trkFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const j = JSON.parse(await f.text());
+    const data = j && j.data && typeof j.data === 'object' ? j.data : null;
+    if (!data) throw new Error('bad');
+    let n = 0;
+    for (const [ck, t] of Object.entries(data)) {
+      if (!t || typeof t !== 'object') continue;
+      if (!TRK[ck] || (t.u || '') > (TRK[ck].u || '')) { TRK[ck] = t; n++; }
+    }
+    trkSave(); trkUpdateTabCount(); renderTracker();
+    updToast(`Restored ${n} lead${n === 1 ? '' : 's'} from backup`);
+  } catch (err) { updToast('That file is not a Lead Tracker backup'); }
+  e.target.value = '';
+});
+
+/* ---- Tabs ---- */
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === t));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === t.dataset.view));
+  if (t.dataset.view === 'viewTracker') renderTracker();
+  else if (tbody) { // refresh Track buttons changed in the tracker
+    tbody.querySelectorAll('.trk-btn').forEach(b => { b.outerHTML = trkButton(b.dataset.trk); });
+  }
+  try { history.replaceState(null, '', t.dataset.view === 'viewTracker' ? '#tracker' : '#'); } catch (e) {}
+}));
+if (location.hash === '#tracker') document.querySelector('.tab[data-view="viewTracker"]').click();
+
+/* ---- Install as app ---- */
+let deferredInstall = null;
+const installBtn = document.getElementById('installBtn');
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; if (!isStandalone()) installBtn.style.display = 'inline-block'; });
+if (isIOS && !isStandalone()) installBtn.style.display = 'inline-block';
+installBtn.addEventListener('click', async () => {
+  if (deferredInstall) {
+    deferredInstall.prompt();
+    const r = await deferredInstall.userChoice.catch(() => null);
+    deferredInstall = null;
+    if (r && r.outcome === 'accepted') installBtn.style.display = 'none';
+  } else if (isIOS) {
+    updToast('In Safari: tap Share (⬆) then "Add to Home Screen"');
+  } else {
+    updToast('Open the browser menu (⋮) and choose "Install app" or "Add to Home screen"');
+  }
+});
+window.addEventListener('appinstalled', () => { installBtn.style.display = 'none'; updToast('RDC Leads app installed'); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
 (async function init() {
   populateStateDropdown();
   metaReadyPromise.then(() => {
@@ -1242,6 +1559,7 @@ document.getElementById('refreshBtn').addEventListener('click', refreshData);
     if (Object.keys(META.added || {}).some(isNew)) fetchResults();
   });
   fetchResults();
+  metaReadyPromise.then(() => indexReadyPromise).then(() => { trkFillStates(); trkUpdateTabCount(); if (document.getElementById('viewTracker').classList.contains('active')) renderTracker(); });
 })();
 </script>
 </body>
