@@ -230,6 +230,19 @@ tr.proj-row>td{background:#0d1a1f;padding:0!important;border-top:none}
 .trk-in.due{border-color:#ff7043;color:#ffab91}
 .trk-sub{font-size:11px;color:#8b949e;margin-top:3px;white-space:normal}
 .trk-note{font-size:11px;color:#8b949e;margin:0 0 10px}
+.trk-chk{width:17px;height:17px;accent-color:#26a69a;cursor:pointer}
+.trk-del{background:transparent;border:1px solid #30363d;color:#8b949e;border-radius:6px;padding:4px 8px;font-size:13px;cursor:pointer}
+.trk-del:hover{border-color:#ef5350;color:#ef5350}
+.trk-del.restore:hover{border-color:#26a69a;color:#4dd0c4}
+.bulkbar{display:none;align-items:center;gap:8px;flex-wrap:wrap;background:#12302c;border:1px solid #26a69a;border-radius:10px;padding:9px 12px;margin-bottom:10px;position:sticky;top:0;z-index:5}
+.bulkbar.on{display:flex}
+.bulkbar b{color:#fff}
+.bulkbar button,.bulkbar select{background:#0d1117;color:#e2e8f0;border:1px solid #30363d;border-radius:6px;padding:6px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.bulkbar .danger{border-color:#ef5350;color:#ef9a9a}
+.bulkbar .danger:hover{background:#3a1414}
+.bulkbar .ok{border-color:#26a69a;color:#4dd0c4}
+.upd-toast button{margin-left:10px;background:#26a69a;color:#06201c;border:none;border-radius:6px;padding:3px 10px;font-weight:800;cursor:pointer}
+tr.sel-row{background:rgba(38,166,154,.10)!important}
 @media (max-width:760px){
   .tabs{padding:0 12px}.tab{flex:1;padding:11px 8px}
   .hdr-logo{width:34px;height:34px}
@@ -237,6 +250,8 @@ tr.proj-row>td{background:#0d1a1f;padding:0!important;border-top:none}
   .kpis{grid-template-columns:repeat(3,1fr);gap:6px}.kpi{padding:7px 9px}.kpi .k{font-size:9px}.kpi .v{font-size:18px}
   table.trk tbody td{align-items:center}
   .trk-in,.st-sel{max-width:60%;width:60%;font-size:14px;padding:8px}
+  .trk-chk{width:22px;height:22px}
+  .bulkbar{position:sticky;top:0}
 }
 </style>
 </head>
@@ -319,6 +334,7 @@ tr.proj-row>td{background:#0d1a1f;padding:0!important;border-top:none}
         <option value="30" selected>New leads &mdash; last 30 days</option>
         <option value="120">New leads &mdash; last 120 days</option>
         <option value="tracked">Only leads I am working on</option>
+        <option value="removed">Removed leads (restore)</option>
       </select>
     </div>
     <div class="fgroup">
@@ -336,6 +352,7 @@ tr.proj-row>td{background:#0d1a1f;padding:0!important;border-top:none}
     <div class="fgroup">
       <label>Tools</label>
       <div class="trk-tools">
+        <button type="button" id="trkSelAll">&#9745; Select all</button>
         <button type="button" id="trkExport">Export Excel</button>
         <button type="button" id="trkBackup" title="Save your tracking to a file">Backup</button>
         <button type="button" id="trkRestore" title="Load tracking from a backup file">Restore</button>
@@ -344,7 +361,15 @@ tr.proj-row>td{background:#0d1a1f;padding:0!important;border-top:none}
     </div>
     <div class="rowcount"><span><b id="trkCount">0</b> leads shown</span></div>
   </div>
-  <p class="trk-note">Every new lead added by the weekly update appears here automatically with status <b>New</b>. Update the status, follow-up date, owner and notes as you work on it &mdash; changes save on this device straight away. Use <b>＋ Track</b> in Lead Search to add any other company. Use Backup / Restore to move your tracking to another phone or laptop.</p>
+  <p class="trk-note">Every new lead added by the weekly update appears here automatically with status <b>New</b>. Update the status, follow-up date, owner and notes as you work on it &mdash; changes save on this device straight away. Use <b>＋ Track</b> in Lead Search to add any other company. Tick leads (or the top box to select all) to remove them or change status / owner together; removed leads can be brought back from <b>Show &rarr; Removed leads</b>. Use Backup / Restore to move your tracking to another phone or laptop.</p>
+  <div class="bulkbar" id="bulkBar">
+    <span><b id="bulkN">0</b> selected</span>
+    <select id="bulkStatus"><option value="">Change status to…</option></select>
+    <button type="button" id="bulkOwner">Set owner…</button>
+    <button type="button" class="danger" id="bulkRemove">&#128465; Remove selected</button>
+    <button type="button" class="ok" id="bulkRestore" style="display:none">&#8617; Restore selected</button>
+    <button type="button" id="bulkClear">Clear selection</button>
+  </div>
   <div id="trkArea"><div class="empty">Loading...</div></div>
 </div>
 
@@ -1304,10 +1329,11 @@ function renderUpdInfo(extra) {
   const b = document.getElementById('showNew');
   if (b) b.onclick = () => { onlyNewEl.checked = true; fetchResults(); };
 }
-function updToast(msg) {
+function updToast(msg, undo) {
   const t = document.getElementById('updToast');
   t.textContent = msg; t.style.display = 'block';
-  clearTimeout(updToast.t); updToast.t = setTimeout(() => { t.style.display = 'none'; }, 4000);
+  if (undo) { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Undo'; b.onclick = () => { t.style.display = 'none'; undo(); }; t.appendChild(b); }
+  clearTimeout(updToast.t); updToast.t = setTimeout(() => { t.style.display = 'none'; }, undo ? 8000 : 4000);
 }
 async function refreshData() {
   const btn = document.getElementById('refreshBtn');
@@ -1356,17 +1382,17 @@ function trkSet(ck, patch) {
   TRK[ck] = cur; trkSave(); trkUpdateTabCount();
 }
 function trkButton(ck) {
-  const on = !!TRK[ck];
+  const on = !!TRK[ck] && !TRK[ck].x;
   return `<button type="button" class="trk-btn${on ? ' on' : ''}" data-trk="${esc(ck)}" title="${on ? 'In your Lead Tracker' : 'Add to Lead Tracker'}">${on ? '✓ Tracking' : '＋ Track'}</button>`;
 }
 function trkDaysAgo(n) { return new Date(Date.now() - n * 864e5).toISOString().slice(0, 10); }
 function trkKeys() {
   const period = document.getElementById('trkPeriod').value;
-  const keys = new Set(Object.keys(TRK));
+  if (period === 'removed') return Object.keys(TRK).filter(ck => TRK[ck].x);
+  const keys = new Set(Object.keys(TRK).filter(ck => !TRK[ck].x)); // tracked stay visible whatever the period
   if (period !== 'tracked') {
     const since = trkDaysAgo(+period);
-    for (const [ck, d] of Object.entries(META.added || {})) if (d >= since) keys.add(ck);
-    // tracked companies stay visible whatever the period
+    for (const [ck, d] of Object.entries(META.added || {})) if (d >= since && !(TRK[ck] && TRK[ck].x)) keys.add(ck);
   }
   return [...keys];
 }
@@ -1383,10 +1409,10 @@ function trkRows() {
     };
   });
 }
-function trkIsDue(t) { return t.f && t.f <= trkToday() && t.s !== 'won' && t.s !== 'lost'; }
+function trkIsDue(t) { return !t.x && t.f && t.f <= trkToday() && t.s !== 'won' && t.s !== 'lost'; }
 function trkUpdateTabCount() {
   const since = trkDaysAgo(30);
-  const n = Object.entries(META.added || {}).filter(([ck, d]) => d >= since && trkGet(ck).s === 'new').length;
+  const n = Object.entries(META.added || {}).filter(([ck, d]) => d >= since && trkGet(ck).s === 'new' && !trkGet(ck).x).length;
   const due = Object.values(TRK).filter(trkIsDue).length;
   const el = document.getElementById('trkTabCnt');
   if (el) { el.textContent = (n || due) ? String(n + due) : ''; el.title = `${n} untouched new leads (30 days), ${due} follow-ups due`; }
@@ -1395,6 +1421,7 @@ function trkFillStates() {
   const sel = document.getElementById('trkState');
   sel.innerHTML = '<option value="">All states</option>' + STATE_LIST.filter(s => s !== 'Unknown').map(s => `<option>${esc(s)}</option>`).join('');
   const st = document.getElementById('trkStatus');
+  document.getElementById('bulkStatus').innerHTML = '<option value="">Change status to…</option>' + TRK_STATUS.map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('');
   st.innerHTML = '<option value="">All statuses</option><option value="due">⏰ Follow-up due</option>' + TRK_STATUS.map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('');
 }
 function trkFiltered(all) {
@@ -1422,17 +1449,20 @@ async function renderTracker() {
   const all = trkRows();
   trkRenderKpis(all);
   const rows = trkFiltered(all);
+  TRK_SHOWN = rows.slice(0, 500).map(r => r.ck);
+  for (const ck of [...TRK_SEL]) if (!TRK_SHOWN.includes(ck)) TRK_SEL.delete(ck);
   document.getElementById('trkCount').textContent = rows.length.toLocaleString();
-  if (!rows.length) { area.innerHTML = '<div class="empty">No leads match these filters.</div>'; return; }
+  if (!rows.length) { area.innerHTML = '<div class="empty">No leads match these filters.</div>'; trkSyncBulk(); return; }
   const opts = s => TRK_STATUS.map(([k, l]) => `<option value="${k}"${k === s ? ' selected' : ''}>${esc(l)}</option>`).join('');
   area.innerHTML = `<div class="tblwrap"><table class="main trk"><thead><tr>
-      <th>Added</th><th class="col-company">Company / Promoter</th><th>Projects</th><th>Contact</th>
-      <th>Status</th><th>Next follow-up</th><th>Owner</th><th>Notes</th></tr></thead><tbody>` +
+      <th><input type="checkbox" class="trk-chk" id="trkAll" title="Select all leads shown"></th><th>Added</th><th class="col-company">Company / Promoter</th><th>Projects</th><th>Contact</th>
+      <th>Status</th><th>Next follow-up</th><th>Owner</th><th>Notes</th><th></th></tr></thead><tbody>` +
     rows.slice(0, 500).map(r => {
       const t = r.t, due = trkIsDue(t);
       const contact = [r.phone ? esc(r.phone) + phoneActions(r.phone) : '', r.email ? esc(r.email) : ''].filter(Boolean).join('<br>') || '<span class="no-contact">not published</span>';
       const loc = r.cities.slice(0, 3).join(', ') + (r.states.length ? ' · ' + r.states.join(', ') : '');
       return `<tr data-ck="${esc(r.ck)}"${r.added && t.s === 'new' ? ' class="is-new"' : ''}>
+        <td data-label="Select"><input type="checkbox" class="trk-chk" data-sel="${esc(r.ck)}"${TRK_SEL.has(r.ck) ? ' checked' : ''}></td>
         <td class="mono" data-label="Added">${r.added ? esc(fmtDay(r.added)) : 'Tracked'}</td>
         <td class="cell-company" data-label="Company"><span class="company-cell-name" title="${escA(r.name)}">${companyLink({ company_name: r.name, company_website: r.website })}</span><div class="trk-sub">${esc(loc)}</div></td>
         <td class="mono" data-label="Projects"><button type="button" class="proj-btn" data-ck="${esc(r.ck)}" title="Show projects with Google Maps location">📍 ${r.projects} ▾</button></td>
@@ -1441,9 +1471,11 @@ async function renderTracker() {
         <td data-label="Follow-up"><input type="date" class="trk-in${due ? ' due' : ''}" data-f="f" value="${escA(t.f || '')}"></td>
         <td data-label="Owner"><input type="text" class="trk-in" data-f="o" placeholder="Who is on it" value="${escA(t.o || '')}"></td>
         <td data-label="Notes"><input type="text" class="trk-in" data-f="n" placeholder="Last call / next step" value="${escA(t.n || '')}" title="${escA(t.n || '')}"></td>
+        <td data-label="">${t.x ? `<button type="button" class="trk-del restore" data-restore="${esc(r.ck)}" title="Put back in tracker">↩ Restore</button>` : `<button type="button" class="trk-del" data-del="${esc(r.ck)}" title="Remove from tracker">🗑</button>`}</td>
       </tr>`;
     }).join('') + '</tbody></table></div>' +
     (rows.length > 500 ? `<div class="trk-note" style="margin-top:8px">Showing first 500 of ${rows.length} — narrow with the filters.</div>` : '');
+  trkSyncBulk();
 }
 document.getElementById('trkArea').addEventListener('change', e => {
   const el = e.target.closest('[data-f]'); if (!el) return;
@@ -1460,12 +1492,13 @@ document.getElementById('trkKpis').addEventListener('click', e => {
   document.getElementById('trkStatus').value = '';
   renderTracker();
 });
-['trkPeriod', 'trkStatus', 'trkState'].forEach(id => document.getElementById(id).addEventListener('change', () => { if (id === 'trkStatus') trkKpiFilter = ''; renderTracker(); }));
+['trkPeriod', 'trkStatus', 'trkState'].forEach(id => document.getElementById(id).addEventListener('change', () => { if (id === 'trkStatus') trkKpiFilter = ''; TRK_SEL.clear(); renderTracker(); }));
 let trkTimer;
 document.getElementById('trkSearch').addEventListener('input', () => { clearTimeout(trkTimer); trkTimer = setTimeout(renderTracker, 250); });
 document.addEventListener('click', e => {
   const b = e.target.closest('.trk-btn'); if (!b) return;
   const ck = b.dataset.trk;
+  if (TRK[ck] && TRK[ck].x) { delete TRK[ck].x; trkSave(); trkUpdateTabCount(); b.outerHTML = trkButton(ck); updToast('Added back to your Lead Tracker'); return; }
   if (TRK[ck]) { updToast('Already in your Lead Tracker — open the New Lead Tracker tab to update it'); return; }
   trkSet(ck, { s: 'new', m: 1 });
   b.outerHTML = trkButton(ck);
@@ -1514,6 +1547,73 @@ document.getElementById('trkFile').addEventListener('change', async e => {
   } catch (err) { updToast('That file is not a Lead Tracker backup'); }
   e.target.value = '';
 });
+
+/* ---- Select, remove, restore, bulk edit ---- */
+const TRK_SEL = new Set();
+let TRK_SHOWN = [];
+function trkSyncBulk() {
+  const n = TRK_SEL.size, removedView = document.getElementById('trkPeriod').value === 'removed';
+  document.getElementById('bulkBar').classList.toggle('on', n > 0);
+  document.getElementById('bulkN').textContent = n;
+  document.getElementById('bulkRemove').style.display = removedView ? 'none' : '';
+  document.getElementById('bulkRestore').style.display = removedView ? '' : 'none';
+  document.getElementById('bulkStatus').style.display = removedView ? 'none' : '';
+  document.getElementById('bulkOwner').style.display = removedView ? 'none' : '';
+  const all = document.getElementById('trkAll');
+  document.getElementById('trkSelAll').innerHTML = n && n === TRK_SHOWN.length ? '&#9744; Unselect all' : '&#9745; Select all';
+  if (all) { all.checked = n > 0 && n === TRK_SHOWN.length; all.indeterminate = n > 0 && n < TRK_SHOWN.length; }
+  document.querySelectorAll('#trkArea tr[data-ck]').forEach(tr => tr.classList.toggle('sel-row', TRK_SEL.has(tr.dataset.ck)));
+}
+function trkRemove(cks) {
+  const before = {};
+  cks.forEach(ck => { before[ck] = TRK[ck] ? JSON.parse(JSON.stringify(TRK[ck])) : null; });
+  cks.forEach(ck => { const cur = TRK[ck] || { s: 'new' }; cur.x = 1; cur.u = new Date().toISOString(); TRK[ck] = cur; });
+  trkSave(); trkUpdateTabCount(); TRK_SEL.clear(); renderTracker();
+  updToast(`Removed ${cks.length} lead${cks.length === 1 ? '' : 's'} from tracker`, () => {
+    cks.forEach(ck => { if (before[ck]) TRK[ck] = before[ck]; else delete TRK[ck]; });
+    trkSave(); trkUpdateTabCount(); renderTracker(); updToast('Restored');
+  });
+}
+function trkRestore(cks) {
+  cks.forEach(ck => { if (TRK[ck]) { delete TRK[ck].x; TRK[ck].u = new Date().toISOString(); } });
+  trkSave(); trkUpdateTabCount(); TRK_SEL.clear(); renderTracker();
+  updToast(`Restored ${cks.length} lead${cks.length === 1 ? '' : 's'} to tracker`);
+}
+document.getElementById('trkArea').addEventListener('click', e => {
+  const all = e.target.closest('#trkAll');
+  if (all) { TRK_SEL.clear(); if (all.checked) TRK_SHOWN.forEach(ck => TRK_SEL.add(ck)); document.querySelectorAll('#trkArea [data-sel]').forEach(c => { c.checked = TRK_SEL.has(c.dataset.sel); }); trkSyncBulk(); return; }
+  const c = e.target.closest('[data-sel]');
+  if (c) { c.checked ? TRK_SEL.add(c.dataset.sel) : TRK_SEL.delete(c.dataset.sel); trkSyncBulk(); return; }
+  const d = e.target.closest('[data-del]');
+  if (d) { trkRemove([d.dataset.del]); return; }
+  const r = e.target.closest('[data-restore]');
+  if (r) { trkRestore([r.dataset.restore]); return; }
+});
+document.getElementById('bulkRemove').addEventListener('click', () => {
+  const cks = [...TRK_SEL]; if (!cks.length) return;
+  if (cks.length > 1 && !confirm(`Remove ${cks.length} leads from your tracker?\n(You can bring them back from "Removed leads".)`)) return;
+  trkRemove(cks);
+});
+document.getElementById('bulkRestore').addEventListener('click', () => { const cks = [...TRK_SEL]; if (cks.length) trkRestore(cks); });
+document.getElementById('bulkStatus').addEventListener('change', e => {
+  const v = e.target.value; e.target.value = ''; if (!v) return;
+  const cks = [...TRK_SEL]; cks.forEach(ck => trkSet(ck, { s: v }));
+  TRK_SEL.clear(); renderTracker(); updToast(`${cks.length} lead${cks.length === 1 ? '' : 's'} set to ${TRK_LABEL[v]}`);
+});
+document.getElementById('bulkOwner').addEventListener('click', () => {
+  const cks = [...TRK_SEL]; if (!cks.length) return;
+  const o = prompt(`Owner for ${cks.length} selected lead${cks.length === 1 ? '' : 's'}:`, '');
+  if (o === null) return;
+  cks.forEach(ck => trkSet(ck, { o: o.trim() }));
+  TRK_SEL.clear(); renderTracker(); updToast('Owner updated');
+});
+document.getElementById('trkSelAll').addEventListener('click', () => {
+  const allOn = TRK_SEL.size && TRK_SEL.size === TRK_SHOWN.length;
+  TRK_SEL.clear(); if (!allOn) TRK_SHOWN.forEach(ck => TRK_SEL.add(ck));
+  document.querySelectorAll('#trkArea [data-sel]').forEach(c => { c.checked = TRK_SEL.has(c.dataset.sel); });
+  trkSyncBulk();
+});
+document.getElementById('bulkClear').addEventListener('click', () => { TRK_SEL.clear(); renderTracker(); });
 
 /* ---- Tabs ---- */
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {

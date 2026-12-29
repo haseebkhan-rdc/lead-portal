@@ -1,6 +1,6 @@
 // App-shell cache only. Lead data (data/*) is always fetched from the network
 // so the weekly lead updates show up on the next open.
-const SHELL = 'rdc-leads-shell-v1';
+const SHELL = 'rdc-leads-shell-v2';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
