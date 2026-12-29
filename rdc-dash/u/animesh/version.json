@@ -1,19 +1,19 @@
 {
- "built": "29-Dec-2026 14:18",
+ "built": "29-Dec-2026 14:26",
  "iter": 200000,
  "label": "Animesh Sharma - Madhya Pradesh",
  "files": {
   "monthly": {
    "title": "FY 2026-27 Monthly Dashboard",
    "hash": "433f62db35caaf81",
-   "updated": "29-Dec-2026 14:17",
+   "updated": "29-Dec-2026 14:23",
    "size": 124547
   },
   "truck": {
    "title": "Truck Material Monitor",
-   "hash": "f47c98054b13b678",
-   "updated": "21-Dec-2026 13:38",
-   "size": 787770
+   "hash": "319d6c0c6760b93d",
+   "updated": "29-Dec-2026 14:25",
+   "size": 804975
   },
   "gm": {
    "title": "Truck Gross Margin",

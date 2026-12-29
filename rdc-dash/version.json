@@ -1,5 +1,5 @@
 {
- "built": "29-Dec-2026 14:23",
+ "built": "29-Dec-2026 14:25",
  "iter": 200000,
  "label": "All regions",
  "files": {
@@ -11,9 +11,9 @@
   },
   "truck": {
    "title": "Truck Material Monitor",
-   "hash": "7ae17097ba29c42e",
-   "updated": "21-Dec-2026 13:38",
-   "size": 7329338
+   "hash": "d47e7f3a3f5f27e7",
+   "updated": "29-Dec-2026 14:25",
+   "size": 7561260
   },
   "gm": {
    "title": "Truck Gross Margin",
